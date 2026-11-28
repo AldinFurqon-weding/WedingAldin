@@ -13,7 +13,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tone.js untuk Musik Latar Romantis & Ceria -->
+    <!-- Tone.js untuk Musik Latar Romantis -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <!-- Lucide Icons -->
@@ -25,19 +25,20 @@
                 theme: {
                     extend: {
                         colors: {
-                            butter: '#FFEFD2',
-                            cream: '#FFF7E8',
+                            butter: '#FAF5EC',
+                            cream: '#FFFDF9',
+                            sand: '#EFE6D5',
                             peach: {
-                                light: '#FDE6E1',
-                                DEFAULT: '#F5A89A',
-                                dark: '#C87465'
+                                light: '#F8EAE4',
+                                DEFAULT: '#D98A7A',
+                                dark: '#A85D4E'
                             },
                             mint: {
-                                light: '#E3F2F2',
-                                DEFAULT: '#6AB0AF',
-                                dark: '#3F8281'
+                                light: '#E6EFEA',
+                                DEFAULT: '#6B9080',
+                                dark: '#46685A'
                             },
-                            ink: '#242424'
+                            ink: '#2C2825'
                         },
                         fontFamily: {
                             serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
@@ -56,68 +57,65 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #FFEFD2;
+            background: #FAF5EC;
         }
         ::-webkit-scrollbar-thumb {
-            background: #6AB0AF;
+            background: #6B9080;
             border-radius: 999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #F5A89A;
+            background: #D98A7A;
         }
 
-        /* Latar Elegan Halus */
+        /* Tekstur Kertas Linen & Sentuhan Organik */
         .bg-elegant-linen {
-            background-color: #FFEFD2;
+            background-color: #FAF5EC;
             background-image:
-                radial-gradient(rgba(106, 176, 175, 0.14) 1px, transparent 1px),
-                radial-gradient(rgba(245, 168, 154, 0.14) 1px, #FFEFD2 1px);
-            background-size: 36px 36px;
-            background-position: 0 0, 18px 18px;
+                radial-gradient(rgba(107, 144, 128, 0.09) 1px, transparent 1px),
+                radial-gradient(rgba(217, 138, 122, 0.09) 1px, #FAF5EC 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
         }
 
-        /* Background Image Pasangan dengan Overlay Lembut */
+        /* Background Image Pasangan dengan Vignette Halus & Natural */
         .bg-couple-hero {
-            background-color: #FFEFD2;
-            background-image: linear-gradient(180deg, rgba(255, 239, 210, 0.36) 0%, rgba(255, 239, 210, 0.22) 50%, rgba(255, 239, 210, 0.58) 100%), url('footerImage.jpeg');
+            background-color: #FAF5EC;
+            background-image:
+                radial-gradient(circle at center, rgba(255, 253, 249, 0.25) 0%, rgba(250, 245, 236, 0.62) 100%),
+                linear-gradient(180deg, rgba(250, 245, 236, 0.42) 0%, rgba(250, 245, 236, 0.20) 48%, rgba(250, 245, 236, 0.78) 100%),
+                url('footerImage.jpeg');
             background-size: cover;
-            background-position: right 35%;
+            background-position: 50% 40%;
             background-attachment: scroll;
         }
 
         /* Background Image Khusus Cover Undangan */
         .bg-cover-photo {
-            background-color: #FFEFD2;
-            background-image: linear-gradient(180deg, rgba(255, 239, 210, 0.34) 0%, rgba(255, 239, 210, 0.22) 50%, rgba(255, 239, 210, 0.55) 100%), url('ImageHeader.jpeg');
+            background-color: #FAF5EC;
+            background-image:
+                radial-gradient(circle at center, rgba(255, 253, 249, 0.22) 0%, rgba(250, 245, 236, 0.65) 100%),
+                linear-gradient(180deg, rgba(250, 245, 236, 0.48) 0%, rgba(250, 245, 236, 0.18) 50%, rgba(250, 245, 236, 0.76) 100%),
+                url('ImageHeader.jpeg');
             background-size: cover;
-            background-position: right 50%;
+            background-position: center;
             background-attachment: scroll;
         }
 
-        /* Animasi Hiasan Mengambang Lembut */
-        @keyframes gentleFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-7px) rotate(1.5deg); }
-        }
-        .animate-gentle-float {
-            animation: gentleFloat 6.5s ease-in-out infinite;
-        }
-
-        /* Pemisah Dekoratif Garis + Titik/Daun Halus */
-        .ornament-divider {
+        /* Pemisah Botani / Garis Halus Natural */
+        .botanical-divider {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin: 6px auto 0;
-            max-width: 180px;
+            gap: 12px;
+            margin: 8px auto 0;
+            max-width: 220px;
         }
-        .ornament-divider::before,
-        .ornament-divider::after {
+        .botanical-divider::before,
+        .botanical-divider::after {
             content: "";
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(200, 116, 101, 0.55), transparent);
+            background: linear-gradient(90deg, transparent, rgba(107, 144, 128, 0.55), transparent);
         }
 
         /* Animasi Piringan Musik */
@@ -126,7 +124,7 @@
             to { transform: rotate(360deg); }
         }
         .animate-spin-disc {
-            animation: spinDisc 8s linear infinite;
+            animation: spinDisc 10s linear infinite;
         }
         .paused-disc {
             animation-play-state: paused;
@@ -135,8 +133,8 @@
         /* Animasi Muncul Saat Scroll */
         .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(22px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.active {
             opacity: 1;
@@ -153,6 +151,16 @@
             pointer-events: none;
         }
 
+
+        @keyframes floralSway {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(2.2deg) scale(1.02); }
+        }
+        .floral-sway {
+            animation: floralSway 7s ease-in-out infinite;
+            transform-origin: top left;
+        }
+
         /* Mencegah zoom otomatis saat fokus input di iOS */
         @media screen and (max-width: 640px) {
             input, select, textarea {
@@ -161,41 +169,106 @@
         }
     </style>
 </head>
-<body class="bg-butter text-ink font-sans antialiased overflow-x-hidden selection:bg-peach/40 selection:text-ink">
+<body class="bg-butter text-ink font-sans antialiased overflow-x-hidden selection:bg-peach/30 selection:text-ink">
+        <svg class="floral-sway pointer-events-none fixed top-2 left-2 sm:top-4 sm:left-4 z-20 w-24 h-24 sm:w-32 sm:h-32 opacity-85" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <path d="M12 126 C24 76, 56 38, 118 16" stroke="#6B9080" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M36 86 C20 74, 14 56, 22 42 C36 48, 44 66, 36 86 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1.1"/>
+            <path d="M58 58 C44 42, 44 22, 56 12 C68 22, 70 42, 58 58 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1.1"/>
+            <path d="M46 72 C64 74, 82 66, 92 52 C74 48, 56 56, 46 72 Z" fill="#EFE6D5" stroke="#6B9080" stroke-width="1.1"/>
+            <g transform="translate(82, 34)">
+                <circle cx="0" cy="-9" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="9" cy="-3" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="6" cy="8" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="-6" cy="8" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="-9" cy="-3" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="0" cy="0" r="6" fill="#D98A7A" opacity="0.85"/>
+                <circle cx="0" cy="0" r="2.5" fill="#FAF5EC"/>
+            </g>
+            <g transform="translate(114, 18)">
+                <ellipse cx="0" cy="0" rx="6" ry="4" transform="rotate(-20)" fill="#F8EAE4" stroke="#A85D4E" stroke-width="1"/>
+                <circle cx="0" cy="0" r="1.5" fill="#A85D4E"/>
+            </g>
+        </svg>
+
+        <svg class="floral-sway pointer-events-none fixed bottom-16 right-2 sm:bottom-20 sm:right-4 z-20 w-24 h-24 sm:w-32 sm:h-32 opacity-85" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <path d="M126 14 C114 64, 82 102, 20 124" stroke="#6B9080" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M102 54 C118 66, 124 84, 116 98 C102 92, 94 74, 102 54 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1.1"/>
+            <path d="M80 82 C94 98, 94 118, 82 128 C70 118, 68 98, 80 82 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1.1"/>
+            <path d="M92 68 C74 66, 56 74, 46 88 C64 92, 82 84, 92 68 Z" fill="#EFE6D5" stroke="#6B9080" stroke-width="1.1"/>
+            <g transform="translate(56, 106)">
+                <circle cx="0" cy="-9" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="9" cy="-3" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="6" cy="8" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="-6" cy="8" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="-9" cy="-3" r="8" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1.1"/>
+                <circle cx="0" cy="0" r="6" fill="#D98A7A" opacity="0.85"/>
+                <circle cx="0" cy="0" r="2.5" fill="#FAF5EC"/>
+            </g>
+        </svg>
+
 
     <!-- =====================================================================
-         1. COVER UNDANGAN PEMBUKA (ELEGAN)
+         1. COVER UNDANGAN PEMBUKA (NATURAL & ORGANIK)
     ====================================================================== -->
+    
+        <!-- Karangan Bunga Kecil di Sudut Sampul -->
+        <svg class="pointer-events-none fixed top-7 left-7 sm:top-10 sm:left-10 z-10 w-20 h-20 sm:w-28 sm:h-28 opacity-90" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+            <path d="M10 98 C24 62, 52 34, 96 14" stroke="#6B9080" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M28 68 C16 58, 14 42, 22 32 C32 38, 36 52, 28 68 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1"/>
+            <path d="M46 46 C36 34, 38 18, 48 10 C58 18, 58 34, 46 46 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1"/>
+            <circle cx="68" cy="28" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="76" cy="33" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="72" cy="41" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="64" cy="36" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="70" cy="35" r="4" fill="#D98A7A"/>
+        </svg>
+        <svg class="pointer-events-none fixed bottom-7 right-7 sm:bottom-10 sm:right-10 z-10 w-20 h-20 sm:w-28 sm:h-28 opacity-90 rotate-180" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+            <path d="M10 98 C24 62, 52 34, 96 14" stroke="#6B9080" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M28 68 C16 58, 14 42, 22 32 C32 38, 36 52, 28 68 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1"/>
+            <path d="M46 46 C36 34, 38 18, 48 10 C58 18, 58 34, 46 46 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="1"/>
+            <circle cx="68" cy="28" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="76" cy="33" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="72" cy="41" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="64" cy="36" r="7" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+            <circle cx="70" cy="35" r="4" fill="#D98A7A"/>
+        </svg>
+
     <div id="invitation-cover" class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-cover-photo px-4 sm:px-6 py-7 sm:py-10 text-center overflow-y-auto min-h-[100dvh]">
-        <div class="fixed inset-4 sm:inset-8 border border-mint/45 rounded-[2rem] pointer-events-none"></div>
-        <div class="fixed inset-6 sm:inset-10 border border-peach/35 rounded-[1.6rem] pointer-events-none"></div>
+        <!-- Bingkai Tipis Natural -->
+        <div class="fixed inset-4 sm:inset-7 border border-mint/35 rounded-[2.2rem] pointer-events-none"></div>
+        <div class="fixed inset-6 sm:inset-9 border border-peach/25 rounded-[1.8rem] pointer-events-none"></div>
 
         <!-- Header Cover -->
         <div class="relative z-10 space-y-2 mt-1">
-            <p class="text-[11px] sm:text-xs uppercase tracking-[0.35em] text-mint-dark font-semibold">
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.36em] text-mint-dark font-semibold">
                 The Wedding Of
             </p>
-            <div class="w-14 h-[1px] bg-peach-dark/60 mx-auto"></div>
+            <div class="botanical-divider">
+                <svg class="w-4 h-4 text-mint-dark/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 21C12 14 7 9 3 7c0 6 4 11 9 14z"/>
+                    <path d="M12 21c0-7 5-12 9-14 0 6-4 11-9 14z"/>
+                    <path d="M12 21V11"/>
+                </svg>
+            </div>
         </div>
 
         <!-- Tengah Cover -->
-        <div class="relative z-10 my-5 space-y-4 max-w-xl mx-auto">
-
-            <h1 class="font-serif text-5xl sm:text-7xl font-semibold text-ink tracking-tight leading-none">
+        <div class="relative z-10 my-4 space-y-4 max-w-xl mx-auto">
+            <h1 class="font-serif text-5xl sm:text-7xl font-semibold text-ink tracking-tight leading-none drop-shadow-[0_1px_1px_rgba(255,253,249,0.8)]">
                 Aldin <span class="text-peach-dark italic font-normal">&amp;</span> Safitri
             </h1>
 
-            <p class="font-serif italic text-lg sm:text-xl text-ink/85 bg-cream/85 backdrop-blur-sm rounded-2xl px-4 py-2 border border-mint/30 max-w-md mx-auto">
+            <p class="font-serif italic text-lg sm:text-xl text-ink/90 bg-cream/85 backdrop-blur-md rounded-2xl px-5 py-2.5 border border-sand shadow-sm max-w-md mx-auto">
                 “Dua jiwa yang dipersatukan dalam cinta, kesetiaan, dan restu yang abadi.”
             </p>
 
-            <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-mint-dark bg-cream/90 backdrop-blur-sm inline-block px-4 py-1.5 rounded-full border border-mint/35 font-semibold pt-1">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.26em] text-mint-dark bg-cream/90 backdrop-blur-md inline-block px-5 py-1.5 rounded-full border border-mint/30 font-semibold shadow-sm">
                 Minggu, 20 Desember 2026
             </p>
         </div>
 
         <!-- Kartu Nama Tamu & Tombol Buka -->
-        <div class="relative z-10 w-full max-w-md bg-cream/95 backdrop-blur-md border border-mint/45 rounded-3xl p-6 sm:p-7 shadow-xl space-y-3.5">
+        <div class="relative z-10 w-full max-w-md bg-cream/95 backdrop-blur-md border border-sand rounded-[2rem] p-6 sm:p-7 shadow-[0_18px_40px_-15px_rgba(44,40,37,0.18)] space-y-3.5">
             <p class="text-[11px] uppercase tracking-[0.22em] text-ink/60 font-medium">
                 Kepada Yth. Bapak/Ibu/Saudara/i
             </p>
@@ -203,7 +276,7 @@
                 Tamu Undangan
             </h2>
             <p class="text-xs text-ink/70 leading-relaxed">
-                Dengan segala hormat, kami mengundang Anda untuk hadir serta memberikan doa restu pada hari bahagia kami.
+                Dengan penuh rasa syukur dan hormat, kami mengundang Anda untuk hadir serta memberikan doa restu pada hari bahagia kami.
             </p>
             <button id="btn-open-invitation" type="button"
                     class="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-white font-medium text-xs sm:text-sm uppercase tracking-[0.18em] shadow-md transition-all duration-300 active:scale-95 cursor-pointer">
@@ -217,7 +290,7 @@
          KONTROL MUSIK MELAYANG & TOAST NOTIFIKASI
     ====================================================================== -->
     <button id="btn-music-toggle" type="button" aria-label="Putar atau Jeda Musik"
-            class="fixed top-4 right-4 z-40 w-11 h-11 rounded-full bg-cream/95 border border-mint/60 text-mint-dark shadow-md flex items-center justify-center hover:bg-mint-light transition-colors cursor-pointer">
+            class="fixed top-4 right-4 z-40 w-11 h-11 rounded-full bg-cream/95 backdrop-blur-sm border border-mint/45 text-mint-dark shadow-md flex items-center justify-center hover:bg-mint-light transition-colors cursor-pointer">
         <div id="music-disc" class="animate-spin-disc paused-disc">
             <i data-lucide="music" class="w-4 h-4"></i>
         </div>
@@ -236,10 +309,10 @@
     ====================================================================== -->
     <main class="pb-28 w-full overflow-x-hidden">
 
-        <!-- 1. HERO SECTION + HITUNG MUNDUR + PESAN HARMONI -->
+        <!-- 1. HERO SECTION + HITUNG MUNDUR + DOA & HARMONI -->
         <section id="home" class="relative min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-6 py-20 text-center bg-couple-hero">
             <div class="max-w-3xl mx-auto space-y-6 reveal">
-                <span class="inline-block px-5 py-1.5 rounded-full bg-cream/90 border border-mint/45 text-mint-dark text-[11px] sm:text-xs uppercase tracking-[0.28em] font-semibold">
+                <span class="inline-block px-5 py-1.5 rounded-full bg-cream/90 backdrop-blur-sm border border-mint/35 text-mint-dark text-[11px] sm:text-xs uppercase tracking-[0.28em] font-semibold shadow-sm">
                     20 Desember 2026 • Depok
                 </span>
 
@@ -247,34 +320,40 @@
                     Aldin <span class="text-peach-dark italic font-normal">&amp;</span> Safitri
                 </h1>
 
-                <p class="font-serif italic text-xl sm:text-2xl text-ink/90 bg-cream/85 backdrop-blur-sm rounded-2xl px-5 py-3 border border-mint/35 max-w-xl mx-auto leading-relaxed">
+                <p class="font-serif italic text-xl sm:text-2xl text-ink/90 bg-cream/85 backdrop-blur-md rounded-2xl px-6 py-3.5 border border-sand shadow-sm max-w-xl mx-auto leading-relaxed">
                     “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”
                 </p>
 
-                <div class="w-20 h-[1px] bg-peach-dark/60 mx-auto"></div>
+                <div class="botanical-divider">
+                    <svg class="w-4 h-4 text-peach-dark/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M12 21C12 14 7 9 3 7c0 6 4 11 9 14z"/>
+                        <path d="M12 21c0-7 5-12 9-14 0 6-4 11-9 14z"/>
+                        <path d="M12 21V11"/>
+                    </svg>
+                </div>
 
                 <!-- Countdown Timer -->
                 <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto pt-1">
-                    <div class="bg-cream/95 rounded-2xl p-3 sm:p-4 border border-mint/40 shadow-sm">
+                    <div class="bg-cream/95 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-mint/35 shadow-sm">
                         <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-semibold text-mint-dark">00</span>
                         <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60 font-medium">Hari</span>
                     </div>
-                    <div class="bg-cream/95 rounded-2xl p-3 sm:p-4 border border-peach/45 shadow-sm">
+                    <div class="bg-cream/95 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-peach/40 shadow-sm">
                         <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-semibold text-peach-dark">00</span>
                         <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60 font-medium">Jam</span>
                     </div>
-                    <div class="bg-cream/95 rounded-2xl p-3 sm:p-4 border border-mint/40 shadow-sm">
+                    <div class="bg-cream/95 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-mint/35 shadow-sm">
                         <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-semibold text-mint-dark">00</span>
                         <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60 font-medium">Menit</span>
                     </div>
-                    <div class="bg-cream/95 rounded-2xl p-3 sm:p-4 border border-peach/45 shadow-sm">
+                    <div class="bg-cream/95 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-peach/40 shadow-sm">
                         <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-semibold text-peach-dark">00</span>
                         <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60 font-medium">Detik</span>
                     </div>
                 </div>
 
                 <!-- Kutipan Doa & Harmoni Pernikahan -->
-                <div class="max-w-md mx-auto bg-cream/85 backdrop-blur-sm rounded-2xl px-5 py-4 border border-mint/35 shadow-sm space-y-2">
+                <div class="max-w-md mx-auto bg-cream/90 backdrop-blur-md rounded-2xl px-5 py-4 border border-sand shadow-sm space-y-2">
                     <p class="text-[10px] uppercase tracking-[0.25em] text-mint-dark font-semibold">
                         Doa &amp; Harapan Kami
                     </p>
@@ -291,17 +370,44 @@
         </section>
 
         <!-- 2. KISAH CINTA & GALERI -->
-        <section id="story-gallery" class="py-20 px-4 sm:px-6 bg-cream/75 border-y border-mint/35">
+        <section id="story-gallery" class="py-20 px-4 sm:px-6 bg-cream/85 border-y border-sand">
             <div class="max-w-5xl mx-auto space-y-14">
                 <!-- Judul Kisah Cinta -->
                 <div class="text-center max-w-2xl mx-auto space-y-2.5 reveal">
+                <div class="flex items-center justify-center gap-3 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-12 h-7 text-mint-dark/75" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                    <svg class="w-6 h-6 text-peach-dark" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="7" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="20.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="18" cy="19.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="10" cy="19.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="7.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="14" cy="14" r="3.5" fill="#D98A7A"/>
+                    </svg>
+                    <svg class="w-12 h-7 text-mint-dark/75 -scale-x-100" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                </div>
+
                     <p class="text-xs uppercase tracking-[0.3em] text-mint-dark font-semibold">
                         Our Love Story
                     </p>
                     <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">
                         Kisah Cinta Aldin &amp; Safitri
                     </h2>
-                    <div class="w-14 h-[1px] bg-peach-dark/60 mx-auto"></div>
+                    <div class="botanical-divider">
+                        <svg class="w-4 h-4 text-mint-dark/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 21C12 14 7 9 3 7c0 6 4 11 9 14z"/>
+                            <path d="M12 21c0-7 5-12 9-14 0 6-4 11-9 14z"/>
+                            <path d="M12 21V11"/>
+                        </svg>
+                    </div>
                     <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
                         Jejak perjalanan dua hati yang saling bertumbuh, menumbuhkan kepercayaan, dan berlabuh pada ikatan suci pernikahan.
                     </p>
@@ -309,10 +415,10 @@
 
                 <!-- Linimasa Kisah Cinta -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
-                    <div class="bg-butter/90 rounded-3xl p-6 sm:p-7 border border-mint/40 shadow-sm space-y-3">
+                    <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.22em] text-mint-dark font-semibold">2022 • Awal Pertemuan</span>
-                            <span class="font-serif italic text-lg text-peach-dark">01</span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold">2022 • Awal Pertemuan</span>
+                            <span class="font-serif italic text-xl text-peach-dark">01</span>
                         </div>
                         <h3 class="font-serif text-2xl font-semibold text-ink">Pertemuan yang Berkesan</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
@@ -320,10 +426,10 @@
                         </p>
                     </div>
 
-                    <div class="bg-butter/90 rounded-3xl p-6 sm:p-7 border border-peach/45 shadow-sm space-y-3">
+                    <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.22em] text-peach-dark font-semibold">2024 • Komitmen Hati</span>
-                            <span class="font-serif italic text-lg text-mint-dark">02</span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-peach-dark font-semibold">2024 • Komitmen Hati</span>
+                            <span class="font-serif italic text-xl text-mint-dark">02</span>
                         </div>
                         <h3 class="font-serif text-2xl font-semibold text-ink">Menjalin Kepercayaan</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
@@ -331,10 +437,10 @@
                         </p>
                     </div>
 
-                    <div class="bg-butter/90 rounded-3xl p-6 sm:p-7 border border-mint/40 shadow-sm space-y-3">
+                    <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.22em] text-mint-dark font-semibold">20 Desember 2026 • Akad</span>
-                            <span class="font-serif italic text-lg text-peach-dark">03</span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold">20 Desember 2026 • Akad</span>
+                            <span class="font-serif italic text-xl text-peach-dark">03</span>
                         </div>
                         <h3 class="font-serif text-2xl font-semibold text-ink">Ikatan Suci Selamanya</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
@@ -343,7 +449,7 @@
                     </div>
                 </div>
 
-                <!-- Galeri Foto Elegan -->
+                <!-- Galeri Foto Natural -->
                 <div class="space-y-6 reveal">
                     <div class="text-center space-y-1.5">
                         <p class="text-xs uppercase tracking-[0.28em] text-peach-dark font-semibold">
@@ -352,56 +458,68 @@
                         <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
                             Potret Kenangan Kami
                         </h3>
-                        <p class="text-xs text-ink/65">Ketuk foto untuk melihat tampilan penuh</p>
+                        <p class="text-xs text-ink/65">Ketuk potret untuk melihat tampilan lebih dekat</p>
                     </div>
 
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
-                        <button type="button" onclick="openGalleryLightbox(0)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-mint/40 shadow-sm focus:outline-none cursor-pointer">
-                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/F5A89A/FFFFFF?text=Aldin+%26+Safitri+1';"
-                                 alt="Galeri Aldin & Safitri 1"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-cream/90 text-ink font-serif italic text-xs shadow-sm">Momen 01</span>
+                        <button type="button" onclick="openGalleryLightbox(0)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand/60 p-1.5 border border-sand shadow-sm focus:outline-none cursor-pointer">
+                            <div class="w-full h-full rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x800/D98A7A/FFFFFF?text=Aldin+%26+Safitri+1';"
+                                     alt="Galeri Aldin & Safitri 1"
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <span class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-sm text-ink font-serif italic text-xs shadow-sm">Momen 01</span>
                         </button>
 
-                        <button type="button" onclick="openGalleryLightbox(1)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-mint/40 shadow-sm focus:outline-none cursor-pointer">
-                            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/6AB0AF/FFFFFF?text=Aldin+%26+Safitri+2';"
-                                 alt="Galeri Aldin & Safitri 2"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-cream/90 text-ink font-serif italic text-xs shadow-sm">Momen 02</span>
+                        <button type="button" onclick="openGalleryLightbox(1)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand/60 p-1.5 border border-sand shadow-sm focus:outline-none cursor-pointer">
+                            <div class="w-full h-full rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x800/6B9080/FFFFFF?text=Aldin+%26+Safitri+2';"
+                                     alt="Galeri Aldin & Safitri 2"
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <span class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-sm text-ink font-serif italic text-xs shadow-sm">Momen 02</span>
                         </button>
 
-                        <button type="button" onclick="openGalleryLightbox(2)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-mint/40 shadow-sm focus:outline-none cursor-pointer">
-                            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/FFEFD2/262626?text=Aldin+%26+Safitri+3';"
-                                 alt="Galeri Aldin & Safitri 3"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-cream/90 text-ink font-serif italic text-xs shadow-sm">Momen 03</span>
+                        <button type="button" onclick="openGalleryLightbox(2)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand/60 p-1.5 border border-sand shadow-sm focus:outline-none cursor-pointer">
+                            <div class="w-full h-full rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x800/FAF5EC/2C2825?text=Aldin+%26+Safitri+3';"
+                                     alt="Galeri Aldin & Safitri 3"
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <span class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-sm text-ink font-serif italic text-xs shadow-sm">Momen 03</span>
                         </button>
 
-                        <button type="button" onclick="openGalleryLightbox(3)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-mint/40 shadow-sm focus:outline-none cursor-pointer">
-                            <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/F5A89A/FFFFFF?text=Aldin+%26+Safitri+4';"
-                                 alt="Galeri Aldin & Safitri 4"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-cream/90 text-ink font-serif italic text-xs shadow-sm">Momen 04</span>
+                        <button type="button" onclick="openGalleryLightbox(3)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand/60 p-1.5 border border-sand shadow-sm focus:outline-none cursor-pointer">
+                            <div class="w-full h-full rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x800/D98A7A/FFFFFF?text=Aldin+%26+Safitri+4';"
+                                     alt="Galeri Aldin & Safitri 4"
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <span class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-sm text-ink font-serif italic text-xs shadow-sm">Momen 04</span>
                         </button>
 
-                        <button type="button" onclick="openGalleryLightbox(4)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-mint/40 shadow-sm focus:outline-none cursor-pointer">
-                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/6AB0AF/FFFFFF?text=Aldin+%26+Safitri+5';"
-                                 alt="Galeri Aldin & Safitri 5"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-cream/90 text-ink font-serif italic text-xs shadow-sm">Momen 05</span>
+                        <button type="button" onclick="openGalleryLightbox(4)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand/60 p-1.5 border border-sand shadow-sm focus:outline-none cursor-pointer">
+                            <div class="w-full h-full rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x800/6B9080/FFFFFF?text=Aldin+%26+Safitri+5';"
+                                     alt="Galeri Aldin & Safitri 5"
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <span class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-sm text-ink font-serif italic text-xs shadow-sm">Momen 05</span>
                         </button>
 
-                        <button type="button" onclick="openGalleryLightbox(5)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-mint/40 shadow-sm focus:outline-none cursor-pointer">
-                            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/FFEFD2/262626?text=Aldin+%26+Safitri+6';"
-                                 alt="Galeri Aldin & Safitri 6"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-cream/90 text-ink font-serif italic text-xs shadow-sm">Momen 06</span>
+                        <button type="button" onclick="openGalleryLightbox(5)" class="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand/60 p-1.5 border border-sand shadow-sm focus:outline-none cursor-pointer">
+                            <div class="w-full h-full rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x800/FAF5EC/2C2825?text=Aldin+%26+Safitri+6';"
+                                     alt="Galeri Aldin & Safitri 6"
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <span class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-sm text-ink font-serif italic text-xs shadow-sm">Momen 06</span>
                         </button>
                     </div>
                 </div>
@@ -412,13 +530,40 @@
         <section id="events" class="py-20 px-4 sm:px-6 bg-elegant-linen">
             <div class="max-w-5xl mx-auto space-y-12">
                 <div class="text-center max-w-xl mx-auto space-y-2.5 reveal">
+                <div class="flex items-center justify-center gap-3 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-12 h-7 text-mint-dark/75" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                    <svg class="w-6 h-6 text-peach-dark" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="7" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="20.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="18" cy="19.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="10" cy="19.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="7.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="14" cy="14" r="3.5" fill="#D98A7A"/>
+                    </svg>
+                    <svg class="w-12 h-7 text-mint-dark/75 -scale-x-100" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                </div>
+
                     <p class="text-xs uppercase tracking-[0.3em] text-mint-dark font-semibold">
                         Save The Date
                     </p>
                     <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">
                         Rangkaian Acara
                     </h2>
-                    <div class="w-14 h-[1px] bg-peach-dark/60 mx-auto"></div>
+                    <div class="botanical-divider">
+                        <svg class="w-4 h-4 text-mint-dark/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 21C12 14 7 9 3 7c0 6 4 11 9 14z"/>
+                            <path d="M12 21c0-7 5-12 9-14 0 6-4 11-9 14z"/>
+                            <path d="M12 21V11"/>
+                        </svg>
+                    </div>
                     <p class="text-xs sm:text-sm text-ink/75">
                         Minggu, 20 Desember 2026 • Merupakan kehormatan bagi kami atas kehadiran dan doa restu Anda.
                     </p>
@@ -427,13 +572,23 @@
                 <!-- Kartu Akad Nikah & Resepsi Pernikahan -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal">
                     <!-- Akad Nikah -->
-                    <div class="bg-cream/95 rounded-3xl p-6 sm:p-8 border border-mint/45 shadow-md flex flex-col justify-between space-y-6">
+                    <div class="relative bg-cream/95 rounded-[1.75rem] p-6 sm:p-8 border border-sand shadow-[0_12px_32px_-18px_rgba(44,40,37,0.18)] flex flex-col justify-between space-y-6">
                         <div class="text-center space-y-3">
-                            <div class="w-12 h-12 mx-auto rounded-full bg-mint-light border border-mint/40 text-mint-dark flex items-center justify-center">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-mint-light border border-mint/30 text-mint-dark flex items-center justify-center">
                                 <i data-lucide="gem" class="w-5 h-5"></i>
                             </div>
+                            
+                        <svg class="pointer-events-none absolute -top-2.5 -right-2.5 w-11 h-11 opacity-90" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M12 36 C20 26, 30 18, 40 12" stroke="#6B9080" stroke-width="1.2" stroke-linecap="round"/>
+                            <path d="M22 25 C16 20, 17 12, 23 10 C27 15, 26 21, 22 25 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="0.9"/>
+                            <circle cx="33" cy="15" r="4" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
+                            <circle cx="37" cy="18" r="4" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
+                            <circle cx="34" cy="22" r="4" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
+                            <circle cx="30" cy="19" r="3.5" fill="#D98A7A" opacity="0.8"/>
+                        </svg>
+
                             <h3 class="font-serif text-3xl font-semibold text-ink">Akad Nikah</h3>
-                            <div class="w-12 h-[1px] bg-mint mx-auto"></div>
+                            <div class="w-12 h-[1px] bg-mint/60 mx-auto"></div>
                             <div class="space-y-2 text-xs sm:text-sm text-ink/85 pt-1">
                                 <p class="font-medium flex items-center justify-center gap-2">
                                     <i data-lucide="calendar" class="w-4 h-4 text-mint-dark"></i>
@@ -456,13 +611,23 @@
                     </div>
 
                     <!-- Resepsi Pernikahan -->
-                    <div class="bg-cream/95 rounded-3xl p-6 sm:p-8 border border-peach/50 shadow-md flex flex-col justify-between space-y-6">
+                    <div class="relative bg-cream/95 rounded-[1.75rem] p-6 sm:p-8 border border-sand shadow-[0_12px_32px_-18px_rgba(44,40,37,0.18)] flex flex-col justify-between space-y-6">
                         <div class="text-center space-y-3">
-                            <div class="w-12 h-12 mx-auto rounded-full bg-peach-light border border-peach/50 text-peach-dark flex items-center justify-center">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-peach-light border border-peach/35 text-peach-dark flex items-center justify-center">
                                 <i data-lucide="sparkles" class="w-5 h-5"></i>
                             </div>
+                            
+                        <svg class="pointer-events-none absolute -top-2.5 -right-2.5 w-11 h-11 opacity-90" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M12 36 C20 26, 30 18, 40 12" stroke="#6B9080" stroke-width="1.2" stroke-linecap="round"/>
+                            <path d="M22 25 C16 20, 17 12, 23 10 C27 15, 26 21, 22 25 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="0.9"/>
+                            <circle cx="33" cy="15" r="4" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
+                            <circle cx="37" cy="18" r="4" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
+                            <circle cx="34" cy="22" r="4" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
+                            <circle cx="30" cy="19" r="3.5" fill="#D98A7A" opacity="0.8"/>
+                        </svg>
+
                             <h3 class="font-serif text-3xl font-semibold text-ink">Resepsi Pernikahan</h3>
-                            <div class="w-12 h-[1px] bg-peach-dark mx-auto"></div>
+                            <div class="w-12 h-[1px] bg-peach-dark/60 mx-auto"></div>
                             <div class="space-y-2 text-xs sm:text-sm text-ink/85 pt-1">
                                 <p class="font-medium flex items-center justify-center gap-2">
                                     <i data-lucide="calendar" class="w-4 h-4 text-peach-dark"></i>
@@ -486,7 +651,7 @@
                 </div>
 
                 <!-- Lokasi Google Maps -->
-                <div class="bg-cream/95 rounded-3xl p-5 sm:p-8 border border-mint/45 shadow-lg space-y-5 reveal">
+                <div class="bg-cream/95 rounded-[1.75rem] p-5 sm:p-8 border border-sand shadow-[0_14px_34px_-18px_rgba(44,40,37,0.18)] space-y-5 reveal">
                     <div class="text-center space-y-1.5 max-w-2xl mx-auto">
                         <p class="text-[11px] uppercase tracking-[0.28em] text-mint-dark font-semibold">
                             Lokasi Acara
@@ -496,7 +661,7 @@
                         </h3>
                     </div>
 
-                    <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-mint/40 bg-mint-light/30">
+                    <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-sand bg-mint-light/30">
                         <iframe
                             title="Google Maps Lokasi Pernikahan Aldin & Safitri"
                             src="https://maps.google.com/maps?q=Jln.%20Cagar%20Alam%20Selatan,%20Gg.%20Damai%20II,%20RT05/RW05,%20No.%2036,%20Pancoran%20Mas,%20Kota%20Depok,%20Jawa%20Barat&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -515,7 +680,7 @@
                             <span>Buka di Google Maps</span>
                         </a>
                         <button type="button" onclick="copyText('Jln. Cagar Alam Selatan, Gg. Damai II, RT05/RW05, No. 36, Pancoran Mas, Kota Depok, Jawa Barat', 'Alamat lengkap berhasil disalin!')"
-                                class="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-full bg-butter hover:bg-peach-light text-ink border border-peach/60 text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer">
+                                class="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-full bg-butter hover:bg-peach-light text-ink border border-sand text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer">
                             <i data-lucide="copy" class="w-4 h-4 text-peach-dark"></i>
                             <span>Salin Alamat</span>
                         </button>
@@ -525,16 +690,43 @@
         </section>
 
         <!-- 4. CAPTURE THE MOMENTS (AMBIL FOTO, HAPUS FOTO, DOWNLOAD FOTO) -->
-        <section id="moments" class="py-20 px-4 sm:px-6 bg-cream/75 border-t border-mint/35">
+        <section id="moments" class="py-20 px-4 sm:px-6 bg-cream/85 border-t border-sand">
             <div class="max-w-5xl mx-auto space-y-10">
                 <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+                <div class="flex items-center justify-center gap-3 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-12 h-7 text-mint-dark/75" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                    <svg class="w-6 h-6 text-peach-dark" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="7" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="20.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="18" cy="19.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="10" cy="19.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="7.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="14" cy="14" r="3.5" fill="#D98A7A"/>
+                    </svg>
+                    <svg class="w-12 h-7 text-mint-dark/75 -scale-x-100" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                </div>
+
                     <p class="text-xs uppercase tracking-[0.3em] text-peach-dark font-semibold">
                         Capture The Moments
                     </p>
                     <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">
                         Abadikan Momen Bersama Kami
                     </h2>
-                    <div class="w-14 h-[1px] bg-mint mx-auto"></div>
+                    <div class="botanical-divider">
+                        <svg class="w-4 h-4 text-mint-dark/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 21C12 14 7 9 3 7c0 6 4 11 9 14z"/>
+                            <path d="M12 21c0-7 5-12 9-14 0 6-4 11-9 14z"/>
+                            <path d="M12 21V11"/>
+                        </svg>
+                    </div>
                     <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
                         Ambil foto langsung dari kamera atau pilih dari galeri Anda, unduh foto kenangan, atau hapus foto kapan saja.
                     </p>
@@ -562,17 +754,44 @@
             </div>
         </section>
 
-        <!-- 6. TANDA KASIH (NOMOR REKENING) -->
-        <section id="wedding-gift" class="py-20 px-4 sm:px-6 bg-cream/75 border-t border-mint/35">
+        <!-- 5. TANDA KASIH (NOMOR REKENING) -->
+        <section id="wedding-gift" class="py-20 px-4 sm:px-6 bg-elegant-linen border-t border-sand">
             <div class="max-w-4xl mx-auto space-y-10">
                 <div class="text-center max-w-2xl mx-auto space-y-2.5 reveal">
+                <div class="flex items-center justify-center gap-3 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-12 h-7 text-mint-dark/75" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                    <svg class="w-6 h-6 text-peach-dark" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="7" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="20.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="18" cy="19.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="10" cy="19.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="7.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="14" cy="14" r="3.5" fill="#D98A7A"/>
+                    </svg>
+                    <svg class="w-12 h-7 text-mint-dark/75 -scale-x-100" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                </div>
+
                     <p class="text-xs uppercase tracking-[0.3em] text-peach-dark font-semibold">
                         Wedding Gift
                     </p>
                     <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">
                         Tanda Kasih
                     </h2>
-                    <div class="w-14 h-[1px] bg-mint mx-auto"></div>
+                    <div class="botanical-divider">
+                        <svg class="w-4 h-4 text-peach-dark/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 21C12 14 7 9 3 7c0 6 4 11 9 14z"/>
+                            <path d="M12 21c0-7 5-12 9-14 0 6-4 11-9 14z"/>
+                            <path d="M12 21V11"/>
+                        </svg>
+                    </div>
                     <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
                         Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut:
                     </p>
@@ -580,8 +799,8 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal">
                     <!-- Rekening 1 -->
-                    <div class="bg-butter/95 rounded-3xl p-6 sm:p-8 border border-mint/45 shadow-md text-center space-y-4">
-                        <div class="w-12 h-12 mx-auto rounded-full bg-mint-light border border-mint/40 text-mint-dark flex items-center justify-center">
+                    <div class="bg-cream/95 rounded-[1.75rem] p-6 sm:p-8 border border-sand shadow-[0_12px_30px_-18px_rgba(44,40,37,0.18)] text-center space-y-4">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-mint-light border border-mint/30 text-mint-dark flex items-center justify-center">
                             <i data-lucide="landmark" class="w-5 h-5"></i>
                         </div>
                         <div class="space-y-1">
@@ -603,8 +822,8 @@
                     </div>
 
                     <!-- Rekening 2 -->
-                    <div class="bg-butter/95 rounded-3xl p-6 sm:p-8 border border-peach/50 shadow-md text-center space-y-4">
-                        <div class="w-12 h-12 mx-auto rounded-full bg-peach-light border border-peach/50 text-peach-dark flex items-center justify-center">
+                    <div class="bg-cream/95 rounded-[1.75rem] p-6 sm:p-8 border border-sand shadow-[0_12px_30px_-18px_rgba(44,40,37,0.18)] text-center space-y-4">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-peach-light border border-peach/35 text-peach-dark flex items-center justify-center">
                             <i data-lucide="wallet" class="w-5 h-5"></i>
                         </div>
                         <div class="space-y-1">
@@ -628,17 +847,44 @@
             </div>
         </section>
 
-        <!-- 5. RSVP KEHADIRAN TAMU -->
-        <section id="rsvp" class="py-20 px-4 sm:px-6 border-t border-mint/35">
+        <!-- 6. RSVP KEHADIRAN TAMU -->
+        <section id="rsvp" class="py-20 px-4 sm:px-6 bg-cream/85 border-t border-sand">
             <div class="max-w-4xl mx-auto space-y-10">
                 <div class="text-center max-w-2xl mx-auto space-y-2.5 reveal">
+                <div class="flex items-center justify-center gap-3 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-12 h-7 text-mint-dark/75" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                    <svg class="w-6 h-6 text-peach-dark" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="7" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="20.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="18" cy="19.5" r="4.5" fill="#F8EAE4" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="10" cy="19.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="7.5" cy="11.5" r="4.5" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                        <circle cx="14" cy="14" r="3.5" fill="#D98A7A"/>
+                    </svg>
+                    <svg class="w-12 h-7 text-mint-dark/75 -scale-x-100" viewBox="0 0 60 36" fill="none">
+                        <path d="M4 28 C18 24, 34 16, 54 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M20 21 C14 14, 16 6, 24 4 C28 11, 26 17, 20 21 Z" fill="#E6EFEA" stroke="currentColor" stroke-width="1"/>
+                        <path d="M34 15 C32 8, 38 3, 45 4 C45 10, 40 14, 34 15 Z" fill="#F8EAE4" stroke="#D98A7A" stroke-width="1"/>
+                    </svg>
+                </div>
+
                     <p class="text-xs uppercase tracking-[0.3em] text-mint-dark font-semibold">
                         Konfirmasi Kehadiran
                     </p>
                     <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">
                         RSVP Kehadiran Tamu
                     </h2>
-                    <div class="w-14 h-[1px] bg-peach-dark/60 mx-auto"></div>
+                    <div class="botanical-divider">
+                        <svg class="w-4 h-4 text-mint-dark/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 21C12 14 7 9 3 7c0 6 4 11 9 14z"/>
+                            <path d="M12 21c0-7 5-12 9-14 0 6-4 11-9 14z"/>
+                            <path d="M12 21V11"/>
+                        </svg>
+                    </div>
                     <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
                         Mohon konfirmasi kehadiran Anda pada Minggu, 20 Desember 2026 serta kirimkan doa terbaik untuk Aldin &amp; Safitri.
                     </p>
@@ -646,15 +892,15 @@
 
                 <!-- Ringkasan Statistik Kehadiran -->
                 <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto reveal">
-                    <div class="bg-cream/95 rounded-2xl p-3.5 sm:p-4 text-center border border-mint/45 shadow-sm">
+                    <div class="bg-butter rounded-2xl p-3.5 sm:p-4 text-center border border-sand shadow-sm">
                         <span id="rsvp-stat-attending" class="block font-serif text-2xl sm:text-4xl font-semibold text-mint-dark">0</span>
                         <span class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-ink/65 font-medium">Tamu Hadir</span>
                     </div>
-                    <div class="bg-cream/95 rounded-2xl p-3.5 sm:p-4 text-center border border-peach/50 shadow-sm">
+                    <div class="bg-butter rounded-2xl p-3.5 sm:p-4 text-center border border-sand shadow-sm">
                         <span id="rsvp-stat-not-attending" class="block font-serif text-2xl sm:text-4xl font-semibold text-peach-dark">0</span>
                         <span class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-ink/65 font-medium">Tidak Hadir</span>
                     </div>
-                    <div class="bg-cream/95 rounded-2xl p-3.5 sm:p-4 text-center border border-mint/45 shadow-sm">
+                    <div class="bg-butter rounded-2xl p-3.5 sm:p-4 text-center border border-sand shadow-sm">
                         <span id="rsvp-stat-entries" class="block font-serif text-2xl sm:text-4xl font-semibold text-ink">0</span>
                         <span class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-ink/65 font-medium">Konfirmasi</span>
                     </div>
@@ -662,14 +908,14 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start reveal">
                     <!-- Form RSVP -->
-                    <div class="lg:col-span-5 bg-cream/95 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-mint/45 shadow-lg">
+                    <div class="lg:col-span-5 bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_12px_30px_-18px_rgba(44,40,37,0.18)]">
                         <form id="rsvp-form" class="space-y-4">
                             <div>
                                 <label for="rsvp-name" class="block text-[11px] uppercase tracking-[0.2em] text-ink/75 font-semibold mb-1.5">
                                     Nama Tamu <span class="text-peach-dark">*</span>
                                 </label>
                                 <input type="text" id="rsvp-name" required placeholder="Masukkan nama lengkap Anda"
-                                       class="w-full px-4 py-2.5 rounded-xl bg-butter border border-mint/45 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-mint">
+                                       class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-mint">
                             </div>
 
                             <div>
@@ -677,7 +923,7 @@
                                     Status Kehadiran <span class="text-peach-dark">*</span>
                                 </label>
                                 <select id="rsvp-status" required
-                                        class="w-full px-4 py-2.5 rounded-xl bg-butter border border-mint/45 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-mint">
+                                        class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-mint">
                                     <option value="Hadir">Hadir</option>
                                     <option value="Tidak Hadir">Tidak Hadir</option>
                                     <option value="Masih Ragu">Masih Ragu</option>
@@ -689,7 +935,7 @@
                                     Jumlah Tamu
                                 </label>
                                 <select id="rsvp-guests"
-                                        class="w-full px-4 py-2.5 rounded-xl bg-butter border border-peach/55 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-peach">
+                                        class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-peach">
                                     <option value="1">1 Orang</option>
                                     <option value="2">2 Orang</option>
                                     <option value="3">3 Orang</option>
@@ -702,7 +948,7 @@
                                     Ucapan &amp; Doa <span class="text-peach-dark">*</span>
                                 </label>
                                 <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan doa dan ucapan hangat Anda..."
-                                          class="w-full px-4 py-2.5 rounded-xl bg-butter border border-mint/45 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-mint resize-none"></textarea>
+                                          class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-ink focus:outline-none focus:ring-2 focus:ring-mint resize-none"></textarea>
                             </div>
 
                             <button type="submit"
@@ -714,8 +960,8 @@
                     </div>
 
                     <!-- Daftar Konfirmasi & Ucapan Tamu -->
-                    <div class="lg:col-span-7 bg-cream/95 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-peach/45 shadow-lg space-y-4">
-                        <div class="flex items-center justify-between border-b border-mint/30 pb-3">
+                    <div class="lg:col-span-7 bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_12px_30px_-18px_rgba(44,40,37,0.18)] space-y-4">
+                        <div class="flex items-center justify-between border-b border-sand pb-3">
                             <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
                                 Daftar Kehadiran &amp; Ucapan
                             </h3>
@@ -733,7 +979,7 @@
         </section>
 
         <!-- Footer -->
-        <footer class="py-12 px-4 text-center bg-elegant-linen border-t border-mint/35 space-y-2">
+        <footer class="py-12 px-4 text-center bg-elegant-linen border-t border-sand space-y-2">
             <p class="text-[11px] uppercase tracking-[0.3em] text-ink/60 font-medium">
                 Terima Kasih Atas Doa &amp; Restu Anda
             </p>
@@ -750,7 +996,7 @@
          NAVIGASI BAWAH MELAYANG
     ====================================================================== -->
     <nav aria-label="Navigasi Cepat"
-         class="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md bg-cream/95 backdrop-blur-md border border-mint/50 rounded-full px-2 py-1.5 shadow-xl">
+         class="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md bg-cream/95 backdrop-blur-md border border-sand rounded-full px-2 py-1.5 shadow-[0_14px_32px_-12px_rgba(44,40,37,0.22)]">
         <ul class="flex items-center justify-around text-[11px] font-medium text-ink/75">
             <li>
                 <a href="#home" class="flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-full hover:bg-butter hover:text-mint-dark transition-colors">
@@ -789,19 +1035,19 @@
          MODAL KAMERA LANGSUNG ("AMBIL FOTO")
     ====================================================================== -->
     <div id="camera-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="relative w-full max-w-lg bg-butter rounded-3xl p-5 sm:p-6 border border-mint/50 shadow-2xl space-y-4 my-auto">
+        <div class="relative w-full max-w-lg bg-butter rounded-[1.75rem] p-5 sm:p-6 border border-sand shadow-2xl space-y-4 my-auto">
             <div class="flex items-center justify-between">
                 <h3 class="font-serif text-2xl font-semibold text-ink">
                     Abadikan Momen
                 </h3>
                 <button type="button" onclick="closeCameraModal()" aria-label="Tutup Kamera"
-                        class="w-9 h-9 rounded-full bg-cream hover:bg-peach-light text-ink flex items-center justify-center cursor-pointer">
+                        class="w-9 h-9 rounded-full bg-cream hover:bg-peach-light text-ink border border-sand flex items-center justify-center cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <!-- Live Video Stream / Captured Photo Preview -->
-            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-ink border-2 border-mint flex items-center justify-center">
+            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-ink border border-sand flex items-center justify-center">
                 <video id="camera-video" autoplay playsinline class="w-full h-full object-cover"></video>
                 <img id="camera-captured-preview" src="" alt="Hasil Jepretan" class="hidden w-full h-full object-cover">
             </div>
@@ -814,17 +1060,17 @@
                 </button>
 
                 <button type="button" id="btn-retake-photo" onclick="retakeCameraPhoto()"
-                        class="hidden min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-mint-light text-ink border border-mint font-fun text-xs sm:text-sm font-semibold cursor-pointer">
+                        class="hidden min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream hover:bg-mint-light text-ink border border-sand font-fun text-xs sm:text-sm font-semibold cursor-pointer">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     <span>Ulangi Foto</span>
                 </button>
             </div>
 
             <form id="camera-moment-form" class="space-y-3 pt-1">
-                <input type="text" id="cam-sender-name" required placeholder="Nama kamu (contoh: Kakak Sepupu / Teman Kantor)"
-                       class="w-full px-4 py-2.5 rounded-xl bg-white border border-peach text-sm focus:outline-none focus:ring-2 focus:ring-mint">
-                <input type="text" id="cam-caption" required placeholder="Caption lucu atau romantis (contoh: Semoga cepet nyusul! 😂)"
-                       class="w-full px-4 py-2.5 rounded-xl bg-white border border-peach text-sm focus:outline-none focus:ring-2 focus:ring-mint">
+                <input type="text" id="cam-sender-name" required placeholder="Nama Anda (contoh: Keluarga / Sahabat)"
+                       class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-mint">
+                <input type="text" id="cam-caption" required placeholder="Tuliskan pesan atau ucapan hangat Anda..."
+                       class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-mint">
                 <button type="submit"
                         class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-mint hover:bg-mint-dark text-white font-fun text-sm font-semibold shadow-md cursor-pointer">
                     <i data-lucide="heart-handshake" class="w-4 h-4"></i>
@@ -838,22 +1084,22 @@
          MODAL CAPTION SAAT UNGGAH DARI GALERI
     ====================================================================== -->
     <div id="gallery-upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="relative w-full max-w-md bg-butter rounded-3xl p-5 sm:p-6 border-2 border-mint shadow-2xl space-y-4 my-auto">
+        <div class="relative w-full max-w-md bg-butter rounded-[1.75rem] p-5 sm:p-6 border border-sand shadow-2xl space-y-4 my-auto">
             <div class="flex items-center justify-between">
-                <h3 class="font-fun text-xl font-bold text-ink">✨ Tambah Caption Foto</h3>
+                <h3 class="font-serif text-2xl font-semibold text-ink">Tambah Keterangan Foto</h3>
                 <button type="button" onclick="closeGalleryUploadModal()" aria-label="Tutup Modal Unggah"
-                        class="w-9 h-9 rounded-full bg-white hover:bg-peach-light text-ink flex items-center justify-center cursor-pointer">
+                        class="w-9 h-9 rounded-full bg-cream hover:bg-peach-light text-ink border border-sand flex items-center justify-center cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <img id="uploaded-file-preview" src="" alt="Preview Foto Galeri" class="w-full max-h-56 object-cover rounded-2xl border-2 border-peach">
+            <img id="uploaded-file-preview" src="" alt="Preview Foto Galeri" class="w-full max-h-56 object-cover rounded-2xl border border-sand">
 
             <form id="uploaded-moment-form" class="space-y-3">
-                <input type="text" id="up-sender-name" required placeholder="Nama kamu"
-                       class="w-full px-4 py-2.5 rounded-xl bg-white border border-mint text-sm focus:outline-none focus:ring-2 focus:ring-peach">
-                <input type="text" id="up-caption" required placeholder="Tulis caption seru kamu..."
-                       class="w-full px-4 py-2.5 rounded-xl bg-white border border-mint text-sm focus:outline-none focus:ring-2 focus:ring-peach">
+                <input type="text" id="up-sender-name" required placeholder="Nama Anda"
+                       class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-peach">
+                <input type="text" id="up-caption" required placeholder="Tuliskan pesan atau keterangan foto..."
+                       class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-peach">
                 <button type="submit"
                         class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-peach hover:bg-peach-dark text-white font-fun text-sm font-semibold shadow-md cursor-pointer">
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -868,10 +1114,10 @@
     ====================================================================== -->
     <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-ink/90 backdrop-blur-sm p-4 items-center justify-center">
         <button type="button" onclick="closeLightbox()" aria-label="Tutup Preview"
-                class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/20 hover:bg-peach text-white flex items-center justify-center transition-colors cursor-pointer">
+                class="absolute top-5 right-5 w-11 h-11 rounded-full bg-cream/20 hover:bg-peach text-white flex items-center justify-center transition-colors cursor-pointer">
             <i data-lucide="x" class="w-6 h-6"></i>
         </button>
-        <img id="lightbox-img" src="" alt="Preview Foto Besar" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border-4 border-butter object-contain">
+        <img id="lightbox-img" src="" alt="Preview Foto Besar" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border-4 border-cream object-contain">
     </div>
 
     <!-- =====================================================================
@@ -888,7 +1134,13 @@
             "NPV7HL": "Budi Santoso & Keluarga",
             "A8K29P": "Siti Rahmawati",
             "X9M4LQ": "Andi Wijaya & Pasangan",
-            "K7P3ZM": "Keluarga Besar Bapak Hendra"
+            "K7P3ZM": "Keluarga Besar Bapak Hendra",
+            "A1B2C3": "",
+            "D4E5F6": "",
+            "G7H8J9": "",
+            "K2L3M4": "",
+            "N5P6Q7": "",
+            "R8S9T2": ""
         };
 
         function initGuestName() {
@@ -900,8 +1152,8 @@
                 const rawValue = decodeURIComponent(toParam.replace(/\+/g, ' ')).trim();
                 const normalizedKey = rawValue.toUpperCase();
 
-                // Cari kecocokan kode di GUEST_MAP terlebih dahulu; jika tidak ada, pakai teks langsung dari URL
                 const resolvedName = GUEST_MAP[normalizedKey] || rawValue;
+                if (!resolvedName) return;
 
                 const coverNameEl = document.getElementById('cover-guest-name');
                 if (coverNameEl) coverNameEl.textContent = resolvedName;
@@ -1052,7 +1304,7 @@
         document.getElementById('btn-music-toggle').addEventListener('click', toggleMusic);
 
         // -----------------------------------------------------------------
-        // 3. COUNTDOWN MENUJU 20 DESEMBER 2026 & LOVE METER LUCU
+        // 3. COUNTDOWN MENUJU 20 DESEMBER 2026 & KUTIPAN DOA
         // -----------------------------------------------------------------
         function startCountdown() {
             const target = new Date('2026-12-20T08:00:00+07:00').getTime();
@@ -1134,7 +1386,7 @@
                 'DESCRIPTION:Pernikahan Aldin & Safitri - Minggu, 20 Desember 2026',
                 'END:VEVENT',
                 'END:VCALENDAR'
-            ].join
+            ].join('\r\n');
 
             const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -1224,7 +1476,7 @@
 
             if (!items.length) {
                 grid.innerHTML = `
-                    <div class="col-span-full text-center py-12 px-6 rounded-3xl bg-butter/85 border border-dashed border-mint/50 space-y-2">
+                    <div class="col-span-full text-center py-12 px-6 rounded-3xl bg-butter/85 border border-dashed border-sand space-y-2">
                         <p class="font-serif text-2xl font-semibold text-ink">Belum ada foto momen tersimpan</p>
                         <p class="text-xs sm:text-sm text-ink/70">Klik <strong>Ambil Foto</strong> atau <strong>Unggah dari Galeri</strong> untuk menambahkan kenangan.</p>
                     </div>
@@ -1233,20 +1485,20 @@
             }
 
             grid.innerHTML = items.map((item) => `
-                <article class="bg-butter/85 rounded-3xl p-4 border border-mint/40 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
+                <article class="bg-butter rounded-[1.75rem] p-4 border border-sand shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
                     <div class="space-y-3">
-                        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-cream border border-peach/35">
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-cream border border-sand">
                             <img src="${item.image}"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x450/FFEFD2/262626?text=Wedding+Moment';"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x450/FAF5EC/2C2825?text=Wedding+Moment';"
                                  alt="Foto oleh ${escapeHTML(item.sender)}"
-                                 class="w-full h-full object-cover">
+                                 class="w-full h-full object-cover object-top">
                         </div>
                         <p class="font-serif italic text-base text-ink leading-relaxed px-1">
                             “${escapeHTML(item.caption)}”
                         </p>
                     </div>
 
-                    <div class="pt-3 border-t border-mint/25 flex items-center justify-between gap-2 px-1">
+                    <div class="pt-3 border-t border-sand flex items-center justify-between gap-2 px-1">
                         <div class="min-w-0">
                             <p class="text-xs font-semibold text-mint-dark truncate">${escapeHTML(item.sender)}</p>
                             <p class="text-[11px] text-ink/55">${escapeHTML(item.time || '')}</p>
@@ -1262,7 +1514,7 @@
 
                             <button type="button" onclick="deleteMoment(${item.id})"
                                     title="Hapus Foto" aria-label="Hapus Foto"
-                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-cream hover:bg-peach-dark text-peach-dark hover:text-white border border-peach/60 text-xs font-medium transition-colors cursor-pointer">
+                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-cream hover:bg-peach-dark text-peach-dark hover:text-white border border-sand text-xs font-medium transition-colors cursor-pointer">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 <span>Hapus</span>
                             </button>
@@ -1289,7 +1541,7 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            showToast('Foto momen berhasil didownload! 📥');
+            showToast('Foto momen berhasil didownload!');
         }
 
         let pendingDeleteId = null;
@@ -1300,7 +1552,7 @@
                 saveMoments(filtered);
                 pendingDeleteId = null;
                 renderMoments();
-                showToast('Foto momen telah dihapus! 🗑️');
+                showToast('Foto momen telah dihapus.');
             } else {
                 pendingDeleteId = momentId;
                 showToast('Klik tombol Hapus sekali lagi untuk mengonfirmasi penghapusan.');
@@ -1389,7 +1641,7 @@
 
             document.getElementById('btn-snap-photo').classList.add('hidden');
             document.getElementById('btn-retake-photo').classList.remove('hidden');
-            showToast('Foto berhasil dijepret! 📸');
+            showToast('Foto berhasil dijepret.');
         }
 
         function retakeCameraPhoto() {
@@ -1403,7 +1655,7 @@
         document.getElementById('camera-moment-form').addEventListener('submit', (e) => {
             e.preventDefault();
             if (!snappedImageDataUrl) {
-                showToast('Klik "Jepret Foto" terlebih dahulu ya!');
+                showToast('Klik "Jepret Foto" terlebih dahulu.');
                 return;
             }
 
@@ -1424,7 +1676,7 @@
             renderMoments();
             document.getElementById('cam-caption').value = '';
             closeCameraModal();
-            showToast('Momen lucu & romantis kamu tersimpan! 🎉');
+            showToast('Momen berhasil disimpan ke album.');
         });
 
         let uploadedGalleryDataUrl = '';
@@ -1498,7 +1750,7 @@
             document.getElementById('up-caption').value = '';
             uploadedGalleryDataUrl = '';
             closeGalleryUploadModal();
-            showToast('Foto berhasil ditambahkan ke Momen! ✨');
+            showToast('Foto berhasil ditambahkan ke Momen.');
         });
 
         // -----------------------------------------------------------------
@@ -1574,7 +1826,7 @@
 
             if (!entries.length) {
                 listEl.innerHTML = `
-                    <div class="text-center py-8 px-4 rounded-2xl bg-butter/80 border border-dashed border-mint/45">
+                    <div class="text-center py-8 px-4 rounded-2xl bg-cream border border-dashed border-sand">
                         <p class="font-serif italic text-lg text-ink/75">Belum ada konfirmasi kehadiran tercatat.</p>
                     </div>
                 `;
@@ -1582,11 +1834,11 @@
             }
 
             listEl.innerHTML = entries.map((item) => {
-                let badgeClass = 'bg-mint-light text-mint-dark border-mint/40';
+                let badgeClass = 'bg-mint-light text-mint-dark border-mint/35';
                 if (item.status === 'Tidak Hadir') {
-                    badgeClass = 'bg-peach-light text-peach-dark border-peach/50';
+                    badgeClass = 'bg-peach-light text-peach-dark border-peach/45';
                 } else if (item.status === 'Masih Ragu') {
-                    badgeClass = 'bg-butter text-ink/80 border-mint/35';
+                    badgeClass = 'bg-cream text-ink/80 border-sand';
                 }
 
                 const guestLabel = item.status === 'Hadir'
@@ -1596,14 +1848,14 @@
                 const deleteAttendingBtn = item.status === 'Hadir'
                     ? `<button type="button" onclick="deleteAttendingGuest(${item.id})"
                                title="Hapus Tamu Hadir" aria-label="Hapus Tamu Hadir"
-                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cream hover:bg-peach-dark text-peach-dark hover:text-white border border-peach/60 text-[11px] font-medium transition-colors cursor-pointer">
+                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cream hover:bg-peach-dark text-peach-dark hover:text-white border border-sand text-[11px] font-medium transition-colors cursor-pointer">
                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                            <span>Hapus</span>
                        </button>`
                     : '';
 
                 return `
-                    <div class="bg-butter/90 rounded-2xl p-4 border border-mint/35 space-y-2 shadow-sm">
+                    <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2 shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <p class="font-semibold text-sm text-ink">${escapeHTML(item.name)}</p>
