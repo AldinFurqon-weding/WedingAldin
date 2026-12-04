@@ -19,6 +19,9 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script>
         if (typeof tailwind !== 'undefined') {
             tailwind.config = {
@@ -390,11 +393,10 @@
         </div>
 
         <!-- Tengah Cover -->
-       <!-- Tengah Cover -->
-<div class="relative z-10 my-3 space-y-4 max-w-5xl mx-auto px-2">
-    <h1 class="font-serif text-[clamp(1.35rem,3.6vw,3.35rem)] font-semibold text-ink tracking-tight leading-tight whitespace-nowrap drop-shadow-[0_2px_10px_rgba(255,253,249,0.95)]">
-        Aldin Furqon Dermawan <span class="text-gold-dark italic font-normal">&amp;</span> Safitri Apriyani
-    </h1>
+        <div class="relative z-10 my-3 space-y-4 max-w-5xl mx-auto px-2">
+            <h1 class="font-serif text-[clamp(1.35rem,3.6vw,3.35rem)] font-semibold text-ink tracking-tight leading-tight whitespace-nowrap drop-shadow-[0_2px_10px_rgba(255,253,249,0.95)]">
+                Aldin Furqon Dermawan <span class="text-gold-dark italic font-normal">&amp;</span> Safitri Apriyani
+            </h1>
             <p class="font-serif italic text-lg sm:text-xl text-ink/90 bg-cream/90 backdrop-blur-md rounded-2xl px-6 py-3 border border-gold/40 shadow-[0_10px_25px_-12px_rgba(44,40,37,0.18)] max-w-md mx-auto">
                 “Dua jiwa yang dipersatukan dalam cinta, kesetiaan, dan restu yang abadi.”
             </p>
@@ -465,8 +467,8 @@
                 </span>
 
                 <h1 class="font-serif text-[clamp(1.35rem,3.6vw,3.35rem)] font-semibold text-ink tracking-tight leading-tight whitespace-nowrap drop-shadow-[0_2px_10px_rgba(255,253,249,0.95)]">
-        Aldin Furqon Dermawan <span class="text-gold-dark italic font-normal">&amp;</span> Safitri Apriyani
-    </h1>
+                    Aldin Furqon Dermawan <span class="text-gold-dark italic font-normal">&amp;</span> Safitri Apriyani
+                </h1>
 
                 <p class="font-serif italic text-xl sm:text-2xl text-ink/90 bg-cream/85 backdrop-blur-md rounded-2xl px-6 py-3.5 border border-sand shadow-sm max-w-xl mx-auto leading-relaxed">
                     “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”
@@ -565,59 +567,53 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
                     <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold"> Where It All Began
-</span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold">Where It All Began</span>
                             <span class="font-serif italic text-xl text-peach-dark">01</span>
                         </div>
-                        <h3 class="font-serif text-2xl font-semibold text-ink">Tempat Segalanya Bermula
-</h3>
+                        <h3 class="font-serif text-2xl font-semibold text-ink">Tempat Segalanya Bermula</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                        Sederhana memang, hanya sebuah teguran kecil dari seseorang yang bahkan belum saling mengenal. Namun, siapa sangka bahwa dari momen sesederhana itu, semesta sedang memulai sebuah cerita tentang kami.
- </p>
+                            Sederhana memang, hanya sebuah teguran kecil dari seseorang yang bahkan belum saling mengenal. Namun, siapa sangka bahwa dari momen sesederhana itu, semesta sedang memulai sebuah cerita tentang kami.
+                        </p>
                     </div>
 
                     <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.2em] text-peach-dark font-semibold">The Unwritten Years
-                            </span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-peach-dark font-semibold">The Unwritten Years</span>
                             <span class="font-serif italic text-xl text-mint-dark">02</span>
                         </div>
                         <h3 class="font-serif text-2xl font-semibold text-ink">Tahun yang Terlewati</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                        Kami pernah menjadi bagian dari cerita satu sama lain, sebelum akhirnya waktu dan keadaan membawa kami pada jalan masing-masing. Hingga takdir kembali mempertemukan kami, dengan hati yang lebih dewasa dan tujuan yang lebih pasti.
+                            Kami pernah menjadi bagian dari cerita satu sama lain, sebelum akhirnya waktu dan keadaan membawa kami pada jalan masing-masing. Hingga takdir kembali mempertemukan kami, dengan hati yang lebih dewasa dan tujuan yang lebih pasti.
                         </p>
                     </div>
                     <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold">When Destiny Called Again
-                            </span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold">When Destiny Called Again</span>
                             <span class="font-serif italic text-xl text-peach-dark">03</span>
-                    </div>
+                        </div>
                         <h3 class="font-serif text-2xl font-semibold text-ink">Takdir Memanggil Kembali</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                        Menjadi awal dari cerita baru kami. Bukan perjalanan yang selalu mudah, tetapi kami belajar bahwa cinta bukan hanya tentang berbagi kebahagiaan, melainkan tentang saling menguatkan, memahami, dan memilih untuk tetap bertahan di tengah segala keadaan.
+                            Menjadi awal dari cerita baru kami. Bukan perjalanan yang selalu mudah, tetapi kami belajar bahwa cinta bukan hanya tentang berbagi kebahagiaan, melainkan tentang saling menguatkan, memahami, dan memilih untuk tetap bertahan di tengah segala keadaan.
                         </p>
                     </div>
                     <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold">The Day We Chose Us
-                            </span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-mint-dark font-semibold">The Day We Chose Us</span>
                             <span class="font-serif italic text-xl text-peach-dark">04</span>
-                    </div>
+                        </div>
                         <h3 class="font-serif text-2xl font-semibold text-ink">Hari Ketika Kita Memilih Bersama</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                        Di antara segala cerita, ujian, dan doa, kami akhirnya memahami bahwa rumah bukan sekadar tempat untuk pulang, melainkan seseorang yang ingin kita perjuangkan. Kini, kami memilih untuk saling menjadi rumah, berjalan beriringan, dan mengukir cerita baru bersama.
+                            Di antara segala cerita, ujian, dan doa, kami akhirnya memahami bahwa rumah bukan sekadar tempat untuk pulang, melainkan seseorang yang ingin kita perjuangkan. Kini, kami memilih untuk saling menjadi rumah, berjalan beriringan, dan mengukir cerita baru bersama.
                         </p>
                     </div>
                     <div class="bg-butter rounded-[1.75rem] p-6 sm:p-7 border border-sand shadow-[0_10px_28px_-18px_rgba(44,40,37,0.18)] space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-[0.2em] text-peach-dark font-semibold">Our Story Without an End
-                            </span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-peach-dark font-semibold">Our Story Without an End</span>
                             <span class="font-serif italic text-xl text-mint-dark">05</span>
                         </div>
                         <h3 class="font-serif text-2xl font-semibold text-ink">Kisah Kita Tanpa Akhir</h3>
                         <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                        Dari sebuah teguran kecil, perjalanan yang sempat terhenti, hingga akhirnya menjadi dua hati yang memilih untuk menetap. Sebab ternyata, beberapa cerita memang membutuhkan waktu untuk menemukan tujuan akhirnya. 
+                            Dari sebuah teguran kecil, perjalanan yang sempat terhenti, hingga akhirnya menjadi dua hati yang memilih untuk menetap. Sebab ternyata, beberapa cerita memang membutuhkan waktu untuk menemukan tujuan akhirnya.
                         </p>
                     </div>
                 </div>
@@ -1612,7 +1608,8 @@
                 'DESCRIPTION:Pernikahan Aldin & Safitri - Minggu, 20 Desember 2026',
                 'END:VEVENT',
                 'END:VCALENDAR'
-            ].join('\r\n');
+            ].join('
+');
 
             const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -1652,43 +1649,11 @@
         }
 
         // -----------------------------------------------------------------
-        // 6. CAPTURE THE MOMENTS (DEKORASI FRAME FLORAL & GOLD ELEGAN)
+        // INISIALISASI KONEKSI SUPABASE & HELPER UPLOAD FOTO
         // -----------------------------------------------------------------
-        const MOMENTS_STORAGE_KEY = 'aldin_safitri_capture_moments_v1';
-
-        const defaultMoments = [
-            {
-                id: 1700000001,
-                sender: 'Aldin & Safitri',
-                caption: 'Menyambut hari penuh cinta dan restu pada 20 Desember 2026.',
-                image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-                time: 'Hari Ini'
-            },
-            {
-                id: 1700000002,
-                sender: 'Keluarga & Sahabat',
-                caption: 'Turut berbahagia dan mendoakan kelancaran acara di Pancoran Mas, Depok.',
-                image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
-                time: 'Baru Saja'
-            }
-        ];
-
-        function loadMoments() {
-            try {
-                const raw = localStorage.getItem(MOMENTS_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : defaultMoments;
-            } catch (err) {
-                return defaultMoments;
-            }
-        }
-
-        function saveMoments(items) {
-            try {
-                localStorage.setItem(MOMENTS_STORAGE_KEY, JSON.stringify(items));
-            } catch (err) {
-                showToast('Penyimpanan penuh, coba hapus beberapa foto lama.');
-            }
-        }
+        const SUPABASE_URL = 'https://mrenafwdlvntpbowflaq.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1yZW5hZndkbHZudHBib3dsaWFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNjQwOTcsImV4cCI6MjExMTk0MDA5N30.QSax-12BQA5PfDq8vfZHJBQV7zol5yQY790Jfst9mTg';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         function escapeHTML(str) {
             const div = document.createElement('div');
@@ -1696,11 +1661,69 @@
             return div.innerHTML;
         }
 
-        function renderMoments() {
-            const items = loadMoments();
-            const grid = document.getElementById('moments-grid');
+        function dataURLtoBlob(dataUrl) {
+            const arr = dataUrl.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
 
-            if (!items.length) {
+        async function uploadMomentImageToSupabase(dataUrl) {
+            const blob = dataURLtoBlob(dataUrl);
+            const fileName = `moment-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.jpg`;
+
+            const { error: uploadError } = await supabaseClient.storage
+                .from('foto-tamu')
+                .upload(fileName, blob, {
+                    contentType: 'image/jpeg',
+                    upsert: false
+                });
+
+            if (uploadError) throw uploadError;
+
+            const { data } = supabaseClient.storage
+                .from('foto-tamu')
+                .getPublicUrl(fileName);
+
+            return data.publicUrl;
+        }
+
+        // -----------------------------------------------------------------
+        // 6. CAPTURE THE MOMENTS (TERHUBUNG KE SUPABASE STORAGE & DATABASE)
+        // -----------------------------------------------------------------
+        let cachedMoments = [];
+
+        async function renderMoments() {
+            const grid = document.getElementById('moments-grid');
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-10 text-xs uppercase tracking-[0.2em] text-ink/60">
+                    Memuat galeri momen...
+                </div>
+            `;
+
+            const { data, error } = await supabaseClient
+                .from('moments')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Gagal memuat moments:', error);
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 px-6 rounded-3xl bg-cream/90 border border-peach/45">
+                        <p class="text-xs sm:text-sm text-peach-dark">Gagal memuat foto momen dari server. Periksa koneksi atau policy Supabase.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cachedMoments = data || [];
+
+            if (!cachedMoments.length) {
                 grid.innerHTML = `
                     <div class="col-span-full text-center py-12 px-6 rounded-3xl bg-cream/90 border border-dashed border-gold/45 space-y-2">
                         <p class="font-serif text-2xl font-semibold text-ink">Belum ada foto momen tersimpan</p>
@@ -1710,25 +1733,22 @@
                 return;
             }
 
-            grid.innerHTML = items.map((item) => `
+            grid.innerHTML = cachedMoments.map((item) => `
                 <article class="moment-luxury-card relative rounded-[1.85rem] p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-3.5">
-                        <!-- Bingkai Foto Emas Berlapis + Ornamen Bunga Sudut -->
                         <div class="moment-gold-frame rounded-2xl">
                             <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-cream">
-                                <img src="${item.image}"
+                                <img src="${escapeHTML(item.image_url)}"
                                     onerror="this.onerror=null;this.src='https://placehold.co/600x450/FAF5EC/2C2825?text=Wedding+Moment';"
                                     alt="Foto oleh ${escapeHTML(item.sender)}"
                                     class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105">
                             </div>
 
-                            <!-- Buket Mawar & Daun Eucalyptus Sudut Kiri Atas -->
                             <svg class="pointer-events-none absolute -top-3.5 -left-3.5 w-20 h-20 z-10 drop-shadow-sm" viewBox="0 0 92 92" fill="none" aria-hidden="true">
                                 <path d="M10 76 C18 46, 40 24, 76 12" stroke="#6B9080" stroke-width="1.35" stroke-linecap="round"/>
                                 <path d="M23 51 C13 43, 13 30, 20 22 C28 27, 30 39, 23 51 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="0.95"/>
                                 <path d="M44 28 C36 18, 39 7, 49 6 C55 13, 53 22, 44 28 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="0.95"/>
                                 <path d="M35 44 C46 46, 56 41, 62 32 C50 30, 40 35, 35 44 Z" fill="#EFE6D5" stroke="#6B9080" stroke-width="0.9"/>
-                                <!-- Mawar Utama Blush -->
                                 <g transform="translate(31, 31)">
                                     <circle cx="0" cy="-6" r="6" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
                                     <circle cx="6" cy="-2" r="6" fill="#F8EAE4" stroke="#D98A7A" stroke-width="0.9"/>
@@ -1738,14 +1758,12 @@
                                     <circle cx="0" cy="0" r="4.5" fill="#E5A99B"/>
                                     <circle cx="0" cy="0" r="1.8" fill="#FFFDF9"/>
                                 </g>
-                                <!-- Kuncup Emas Krim -->
                                 <g transform="translate(55, 18)">
                                     <circle cx="0" cy="0" r="5.5" fill="#FFFDF9" stroke="#C5A059" stroke-width="0.95"/>
                                     <circle cx="0" cy="0" r="2.2" fill="#C5A059"/>
                                 </g>
                             </svg>
 
-                            <!-- Buket Mawar & Daun Eucalyptus Sudut Kanan Bawah -->
                             <svg class="pointer-events-none absolute -bottom-3.5 -right-3.5 w-20 h-20 z-10 rotate-180 drop-shadow-sm" viewBox="0 0 92 92" fill="none" aria-hidden="true">
                                 <path d="M10 76 C18 46, 40 24, 76 12" stroke="#6B9080" stroke-width="1.35" stroke-linecap="round"/>
                                 <path d="M23 51 C13 43, 13 30, 20 22 C28 27, 30 39, 23 51 Z" fill="#E6EFEA" stroke="#6B9080" stroke-width="0.95"/>
@@ -1767,7 +1785,6 @@
                             </svg>
                         </div>
 
-                        <!-- Pemisah Ornamen Kecil & Caption Kaligrafi -->
                         <div class="text-center space-y-1.5 pt-1 px-1">
                             <div class="flex items-center justify-center gap-2 opacity-75">
                                 <span class="w-8 h-[1px] bg-gold/50"></span>
@@ -1783,7 +1800,7 @@
                     <div class="pt-3 border-t border-gold/25 flex items-center justify-between gap-2 px-1">
                         <div class="min-w-0">
                             <p class="text-xs font-semibold text-mint-dark truncate">${escapeHTML(item.sender)}</p>
-                            <p class="text-[11px] text-ink/55">${escapeHTML(item.time || '')}</p>
+                            <p class="text-[11px] text-ink/55">${escapeHTML(item.time_label || '')}</p>
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0">
@@ -1808,32 +1825,57 @@
             lucide.createIcons();
         }
 
-        function downloadMoment(momentId) {
-            const items = loadMoments();
-            const target = items.find((m) => Number(m.id) === Number(momentId));
-            if (!target || !target.image) {
+        async function downloadMoment(momentId) {
+            const target = cachedMoments.find((m) => Number(m.id) === Number(momentId));
+            if (!target || !target.image_url) {
                 showToast('Foto tidak ditemukan.');
                 return;
             }
 
-            const safeSender = String(target.sender || 'Momen').replace(/[^a-zA-Z0-9_-]/g, '_');
-            const a = document.createElement('a');
-            a.href = target.image;
-            a.download = `Momen_Aldin_Safitri_${safeSender}.jpg`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('Foto momen berhasil didownload!');
+            try {
+                const response = await fetch(target.image_url);
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const safeSender = String(target.sender || 'Momen').replace(/[^a-zA-Z0-9_-]/g, '_');
+
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = `Momen_Aldin_Safitri_${safeSender}.jpg`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(blobUrl);
+                showToast('Foto momen berhasil didownload!');
+            } catch (err) {
+                window.open(target.image_url, '_blank');
+            }
         }
 
         let pendingDeleteId = null;
-        function deleteMoment(momentId) {
-            const items = loadMoments();
+        async function deleteMoment(momentId) {
+            const target = cachedMoments.find((m) => Number(m.id) === Number(momentId));
+            if (!target) return;
+
             if (pendingDeleteId === momentId) {
-                const filtered = items.filter((m) => Number(m.id) !== Number(momentId));
-                saveMoments(filtered);
                 pendingDeleteId = null;
-                renderMoments();
+                const { error } = await supabaseClient
+                    .from('moments')
+                    .delete()
+                    .eq('id', momentId);
+
+                if (error) {
+                    showToast('Gagal menghapus foto momen.');
+                    return;
+                }
+
+                if (target.image_url && target.image_url.includes('/foto-tamu/')) {
+                    const filePath = target.image_url.split('/foto-tamu/')[1];
+                    if (filePath) {
+                        await supabaseClient.storage.from('foto-tamu').remove([filePath]);
+                    }
+                }
+
+                await renderMoments();
                 showToast('Foto momen telah dihapus.');
             } else {
                 pendingDeleteId = momentId;
@@ -1900,7 +1942,7 @@
             }
 
             const canvas = document.createElement('canvas');
-            const maxDim = 720;
+            const maxDim = 900;
             let w = video.videoWidth;
             let h = video.videoHeight;
 
@@ -1916,7 +1958,7 @@
             canvas.height = h;
             canvas.getContext('2d').drawImage(video, 0, 0, w, h);
 
-            snappedImageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            snappedImageDataUrl = canvas.toDataURL('image/jpeg', 0.8);
             preview.src = snappedImageDataUrl;
             preview.classList.remove('hidden');
             video.classList.add('hidden');
@@ -1934,7 +1976,7 @@
             document.getElementById('btn-retake-photo').classList.add('hidden');
         }
 
-        document.getElementById('camera-moment-form').addEventListener('submit', (e) => {
+        document.getElementById('camera-moment-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!snappedImageDataUrl) {
                 showToast('Klik "Jepret Foto" terlebih dahulu.');
@@ -1945,20 +1987,35 @@
             const caption = document.getElementById('cam-caption').value.trim();
             if (!sender || !caption) return;
 
-            const items = loadMoments();
-            items.unshift({
-                id: Date.now(),
-                sender,
-                caption,
-                image: snappedImageDataUrl,
-                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
-            });
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            showToast('Mengunggah foto ke album...');
 
-            saveMoments(items);
-            renderMoments();
-            document.getElementById('cam-caption').value = '';
-            closeCameraModal();
-            showToast('Momen berhasil disimpan ke album.');
+            try {
+                const publicImageUrl = await uploadMomentImageToSupabase(snappedImageDataUrl);
+                const timeLabel = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+                const { error } = await supabaseClient
+                    .from('moments')
+                    .insert([{
+                        sender,
+                        caption,
+                        image_url: publicImageUrl,
+                        time_label: timeLabel
+                    }]);
+
+                if (error) throw error;
+
+                await renderMoments();
+                document.getElementById('cam-caption').value = '';
+                closeCameraModal();
+                showToast('Momen berhasil disimpan ke cloud!');
+            } catch (err) {
+                console.error('Upload kamera error:', err);
+                showToast('Gagal menyimpan momen: ' + err.message);
+            } finally {
+                submitBtn.disabled = false;
+            }
         });
 
         let uploadedGalleryDataUrl = '';
@@ -1981,7 +2038,7 @@
             reader.onload = (ev) => {
                 const img = new Image();
                 img.onload = () => {
-                    const maxDim = 720;
+                    const maxDim = 900;
                     let w = img.width;
                     let h = img.height;
                     if (w > h && w > maxDim) {
@@ -1997,7 +2054,7 @@
                     canvas.height = h;
                     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
 
-                    uploadedGalleryDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    uploadedGalleryDataUrl = canvas.toDataURL('image/jpeg', 0.8);
                     document.getElementById('uploaded-file-preview').src = uploadedGalleryDataUrl;
 
                     const modal = document.getElementById('gallery-upload-modal');
@@ -2010,7 +2067,7 @@
             e.target.value = '';
         });
 
-        document.getElementById('uploaded-moment-form').addEventListener('submit', (e) => {
+        document.getElementById('uploaded-moment-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!uploadedGalleryDataUrl) return;
 
@@ -2018,62 +2075,64 @@
             const caption = document.getElementById('up-caption').value.trim();
             if (!sender || !caption) return;
 
-            const items = loadMoments();
-            items.unshift({
-                id: Date.now(),
-                sender,
-                caption,
-                image: uploadedGalleryDataUrl,
-                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
-            });
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            showToast('Mengunggah foto ke album...');
 
-            saveMoments(items);
-            renderMoments();
-            document.getElementById('up-caption').value = '';
-            uploadedGalleryDataUrl = '';
-            closeGalleryUploadModal();
-            showToast('Foto berhasil ditambahkan ke Momen.');
+            try {
+                const publicImageUrl = await uploadMomentImageToSupabase(uploadedGalleryDataUrl);
+                const timeLabel = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+                const { error } = await supabaseClient
+                    .from('moments')
+                    .insert([{
+                        sender,
+                        caption,
+                        image_url: publicImageUrl,
+                        time_label: timeLabel
+                    }]);
+
+                if (error) throw error;
+
+                await renderMoments();
+                document.getElementById('up-caption').value = '';
+                uploadedGalleryDataUrl = '';
+                closeGalleryUploadModal();
+                showToast('Foto berhasil ditambahkan ke Momen!');
+            } catch (err) {
+                console.error('Upload galeri error:', err);
+                showToast('Gagal mengunggah foto: ' + err.message);
+            } finally {
+                submitBtn.disabled = false;
+            }
         });
 
         // -----------------------------------------------------------------
-        // 7. RSVP KEHADIRAN TAMU (LOCALSTORAGE) + FITUR DELETE TAMU HADIR
+        // 7. RSVP KEHADIRAN TAMU (TERHUBUNG KE SUPABASE DATABASE)
         // -----------------------------------------------------------------
-        const RSVP_STORAGE_KEY = 'aldin_safitri_rsvp_entries_v1';
-
-        const defaultRsvpEntries = [];
-
-        function loadRsvpEntries() {
-            try {
-                const raw = localStorage.getItem(RSVP_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : defaultRsvpEntries;
-            } catch (err) {
-                return defaultRsvpEntries;
-            }
-        }
-
-        function saveRsvpEntries(entries) {
-            try {
-                localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(entries));
-            } catch (err) {
-                showToast('Gagal menyimpan data RSVP.');
-            }
-        }
-
+        let cachedRsvpEntries = [];
         let pendingDeleteAttendingId = null;
 
-        function deleteAttendingGuest(rsvpId) {
-            const entries = loadRsvpEntries();
-            const target = entries.find((item) => Number(item.id) === Number(rsvpId));
+        async function deleteAttendingGuest(rsvpId) {
+            const target = cachedRsvpEntries.find((item) => Number(item.id) === Number(rsvpId));
             if (!target || target.status !== 'Hadir') {
                 showToast('Hanya data tamu berstatus Hadir yang dapat dihapus.');
                 return;
             }
 
             if (pendingDeleteAttendingId === rsvpId) {
-                const filtered = entries.filter((item) => Number(item.id) !== Number(rsvpId));
-                saveRsvpEntries(filtered);
                 pendingDeleteAttendingId = null;
-                renderRsvpEntries();
+                const { error } = await supabaseClient
+                    .from('rsvp')
+                    .delete()
+                    .eq('id', rsvpId);
+
+                if (error) {
+                    showToast('Gagal menghapus data tamu hadir.');
+                    return;
+                }
+
+                await renderRsvpEntries();
                 showToast('Data tamu hadir berhasil dihapus.');
             } else {
                 pendingDeleteAttendingId = rsvpId;
@@ -2086,14 +2145,35 @@
             }
         }
 
-        function renderRsvpEntries() {
-            const entries = loadRsvpEntries();
+        async function renderRsvpEntries() {
             const listEl = document.getElementById('rsvp-list');
+            listEl.innerHTML = `
+                <div class="text-center py-6 text-xs uppercase tracking-[0.2em] text-ink/60">
+                    Memuat daftar kehadiran...
+                </div>
+            `;
+
+            const { data, error } = await supabaseClient
+                .from('rsvp')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Gagal memuat RSVP:', error);
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-cream border border-peach/45">
+                        <p class="text-xs sm:text-sm text-peach-dark">Gagal memuat data RSVP dari database.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cachedRsvpEntries = data || [];
 
             let totalAttendingGuests = 0;
             let totalNotAttending = 0;
 
-            entries.forEach((item) => {
+            cachedRsvpEntries.forEach((item) => {
                 if (item.status === 'Hadir') {
                     totalAttendingGuests += Number(item.guests) || 1;
                 } else if (item.status === 'Tidak Hadir') {
@@ -2103,10 +2183,10 @@
 
             document.getElementById('rsvp-stat-attending').textContent = totalAttendingGuests;
             document.getElementById('rsvp-stat-not-attending').textContent = totalNotAttending;
-            document.getElementById('rsvp-stat-entries').textContent = entries.length;
-            document.getElementById('rsvp-list-count').textContent = `${entries.length} Konfirmasi`;
+            document.getElementById('rsvp-stat-entries').textContent = cachedRsvpEntries.length;
+            document.getElementById('rsvp-list-count').textContent = `${cachedRsvpEntries.length} Konfirmasi`;
 
-            if (!entries.length) {
+            if (!cachedRsvpEntries.length) {
                 listEl.innerHTML = `
                     <div class="text-center py-8 px-4 rounded-2xl bg-cream border border-dashed border-sand">
                         <p class="font-serif italic text-lg text-ink/75">Belum ada konfirmasi kehadiran tercatat.</p>
@@ -2115,7 +2195,7 @@
                 return;
             }
 
-            listEl.innerHTML = entries.map((item) => {
+            listEl.innerHTML = cachedRsvpEntries.map((item) => {
                 let badgeClass = 'bg-mint-light text-mint-dark border-mint/35';
                 if (item.status === 'Tidak Hadir') {
                     badgeClass = 'bg-peach-light text-peach-dark border-peach/45';
@@ -2141,7 +2221,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <p class="font-semibold text-sm text-ink">${escapeHTML(item.name)}</p>
-                                <p class="text-[11px] text-ink/55">${escapeHTML(item.time || '')}</p>
+                                <p class="text-[11px] text-ink/55">${escapeHTML(item.time_label || '')}</p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="text-[11px] font-semibold px-3 py-1 rounded-full border ${badgeClass}">
@@ -2171,7 +2251,7 @@
             }
         });
 
-        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const name = document.getElementById('rsvp-name').value.trim();
@@ -2181,20 +2261,32 @@
 
             if (!name || !message) return;
 
-            const entries = loadRsvpEntries();
-            entries.unshift({
-                id: Date.now(),
-                name,
-                status,
-                guests,
-                message,
-                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
-            });
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
 
-            saveRsvpEntries(entries);
-            renderRsvpEntries();
-            document.getElementById('rsvp-message').value = '';
-            showToast('Terima kasih! Konfirmasi kehadiran Anda telah tersimpan.');
+            try {
+                const timeLabel = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+                const { error } = await supabaseClient
+                    .from('rsvp')
+                    .insert([{
+                        name,
+                        status,
+                        guests,
+                        message,
+                        time_label: timeLabel
+                    }]);
+
+                if (error) throw error;
+
+                await renderRsvpEntries();
+                document.getElementById('rsvp-message').value = '';
+                showToast('Terima kasih! Konfirmasi kehadiran Anda telah tersimpan.');
+            } catch (err) {
+                console.error('Simpan RSVP error:', err);
+                showToast('Gagal menyimpan RSVP: ' + err.message);
+            } finally {
+                submitBtn.disabled = false;
+            }
         });
 
         // -----------------------------------------------------------------
