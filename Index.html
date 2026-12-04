@@ -1596,31 +1596,31 @@
         }
 
         function saveToCalendar(title, startTime, endTime, location) {
-    const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Wedding Aldin & Safitri//ID',
-        'BEGIN:VEVENT',
-        `DTSTART:${startTime}`,
-        `DTEND:${endTime}`,
-        `SUMMARY:${title}`,
-        `LOCATION:${location}`,
-        'DESCRIPTION:Pernikahan Aldin & Safitri - Minggu, 20 Desember 2026',
-        'END:VEVENT',
-        'END:VCALENDAR'
-    ].join('\r\n');
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Wedding Aldin & Safitri//ID',
+                'BEGIN:VEVENT',
+                `DTSTART:${startTime}`,
+                `DTEND:${endTime}`,
+                `SUMMARY:${title}`,
+                `LOCATION:${location}`,
+                'DESCRIPTION:Pernikahan Aldin & Safitri - Minggu, 20 Desember 2026',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('');
 
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${title.replace(/\s+/g, '_')}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('Pengingat kalender berhasil diunduh!');
-}
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${title.replace(/\s+/g, '_')}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Pengingat kalender berhasil diunduh!');
+        }
 
         // -----------------------------------------------------------------
         // 5. LIGHTBOX GALERI FOTO
