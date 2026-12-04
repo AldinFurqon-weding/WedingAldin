@@ -21,7 +21,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Supabase JS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 
     <script>
         if (typeof tailwind !== 'undefined') {
@@ -1651,7 +1651,7 @@
         // -----------------------------------------------------------------
         // INISIALISASI KONEKSI SUPABASE & HELPER UPLOAD FOTO
         // -----------------------------------------------------------------
-        const SUPABASE_URL = 'https://mrenafwdlvntpbowliaq.supabase.co';
+        const SUPABASE_URL = 'https://mrenafwdlvntpbowliaq.supabase.co/rest/v1/';
         const SUPABASE_ANON_KEY = 'sb_publishable_ms1z6LAoP7u9QSSuqlg83Q_SW8iGyVN';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
