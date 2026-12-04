@@ -1608,8 +1608,7 @@
                 'DESCRIPTION:Pernikahan Aldin & Safitri - Minggu, 20 Desember 2026',
                 'END:VEVENT',
                 'END:VCALENDAR'
-            ].join('
-');
+            ].join('');
 
             const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
             const url = URL.createObjectURL(blob);
