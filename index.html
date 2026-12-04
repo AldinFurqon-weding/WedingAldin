@@ -1345,79 +1345,11 @@
         <img id="lightbox-img" src="" alt="Preview Foto Besar" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border-4 border-cream object-contain">
     </div>
 
-    <!-- Firebase SDK (Realtime Firestore + Cloud Storage) -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
-
     <!-- =====================================================================
         JAVASCRIPT LOGIC
     ====================================================================== -->
     <script>
         lucide.createIcons();
-        console.info(isAdminView ? 'Wedding page: admin view' : 'Wedding page: guest view', guestCode || '');
-
-        // -----------------------------------------------------------------
-        // FIREBASE CONFIGURATION
-        // Ganti seluruh nilai di bawah dengan Firebase Web App Config Anda.
-        // -----------------------------------------------------------------
-        const firebaseConfig = {
-  apiKey: "AIzaSyDfSnIi5RkUGcVj3IjqGUb1P2NhamXqVcQ",
-  authDomain: "wedding-aldin-safitri.firebaseapp.com",
-  databaseURL: "https://wedding-aldin-safitri-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "wedding-aldin-safitri",
-  storageBucket: "wedding-aldin-safitri.firebasestorage.app",
-  messagingSenderId: "598199988562",
-  appId: "1:598199988562:web:c79eee09c88dc4eb78ca8b",
-  measurementId: "G-V81Z6Y0YWD"
-};
-
-        const firebaseConfigured = Object.values(firebaseConfig).every(value =>
-            value && !String(value).startsWith("GANTI_DENGAN")
-        );
-
-        let db = null;
-        let storage = null;
-        let momentsCache = [];
-        let momentsLoaded = false;
-        let rsvpCache = [];
-        let firebaseReady = false;
-
-        const pageParams = new URLSearchParams(window.location.search);
-        const guestCode = (pageParams.get('to') || '').trim();
-        // URL tanpa ?to= dianggap sebagai tampilan admin.
-        // Catatan: pembatasan tampilan ini bukan pengamanan database.
-        const isAdminView = !guestCode;
-        document.documentElement.dataset.pageMode = isAdminView ? 'admin' : 'guest';
-
-        if (firebaseConfigured && window.firebase) {
-            try {
-                if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-                db = firebase.firestore();
-                storage = firebase.storage();
-                firebaseReady = true;
-            } catch (error) {
-                console.error('Firebase gagal diinisialisasi:', error);
-            }
-        }
-
-        function requireFirebase() {
-            if (!firebaseReady || !db || !storage) {
-                showToast('Firebase belum dikonfigurasi. Isi firebaseConfig terlebih dahulu.');
-                return false;
-            }
-            return true;
-        }
-
-        function momentCollection() { return db.collection('weddingMoments'); }
-        function rsvpCollection() { return db.collection('weddingRsvps'); }
-
-        async function uploadMomentImage(dataUrl, id) {
-            if (!dataUrl || !dataUrl.startsWith('data:image/')) return dataUrl;
-            const ref = storage.ref(`wedding-moments/${id || Date.now()}.jpg`);
-            const snapshot = await ref.putString(dataUrl, 'data_url', { contentType: 'image/jpeg' });
-            return await snapshot.ref.getDownloadURL();
-        }
 
         // -----------------------------------------------------------------
         // 1. NAMA TAMU DARI PARAMETER URL (?to=...) + MAPPING KODE UNIK
@@ -1742,87 +1674,20 @@
         ];
 
         function loadMoments() {
-            return momentsLoaded ? momentsCache : defaultMoments;
-        }
-
-        // Menyimpan perubahan ke Firestore; foto base64 dipindahkan ke Firebase Storage.
-        async function saveMoments(items) {
-            if (!requireFirebase()) return false;
             try {
-                const existing = await momentCollection().get();
-                const existingIds = new Set(existing.docs.map(doc => String(doc.id)));
-                const incomingIds = new Set();
-
-                for (const original of items) {
-                    const item = { ...original };
-                    const id = String(item.id || Date.now());
-                    incomingIds.add(id);
-                    item.image = await uploadMomentImage(item.image, id);
-                    await momentCollection().doc(id).set({
-                        ...item,
-                        id: Number(item.id) || item.id,
-                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
-                }
-
-                // Hapus dari database item yang sengaja dihapus dari daftar.
-                for (const oldId of existingIds) {
-                    if (!incomingIds.has(oldId)) await momentCollection().doc(oldId).delete();
-                }
-                return true;
-            } catch (error) {
-                console.error('Gagal menyimpan momen:', error);
-                showToast('Gagal menyimpan foto ke Firebase. Periksa Storage Rules.');
-                return false;
+                const raw = localStorage.getItem(MOMENTS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : defaultMoments;
+            } catch (err) {
+                return defaultMoments;
             }
         }
 
-        async function saveMomentEntry(item) {
-            if (!requireFirebase()) return false;
+        function saveMoments(items) {
             try {
-                const id = String(item.id || Date.now());
-                const image = await uploadMomentImage(item.image, id);
-                await momentCollection().doc(id).set({
-                    ...item,
-                    image,
-                    id: Number(item.id) || item.id,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
-                return true;
-            } catch (error) {
-                console.error('Gagal menyimpan momen:', error);
-                showToast('Gagal menyimpan foto ke Firebase Storage.');
-                return false;
+                localStorage.setItem(MOMENTS_STORAGE_KEY, JSON.stringify(items));
+            } catch (err) {
+                showToast('Penyimpanan penuh, coba hapus beberapa foto lama.');
             }
-        }
-
-        async function removeMomentEntry(momentId) {
-            if (!requireFirebase()) return false;
-            try {
-                await momentCollection().doc(String(momentId)).delete();
-                return true;
-            } catch (error) {
-                console.error('Gagal menghapus momen:', error);
-                showToast('Gagal menghapus foto dari Firebase.');
-                return false;
-            }
-        }
-
-        function subscribeMoments() {
-            if (!requireFirebase()) {
-                momentsCache = [...defaultMoments];
-                renderMoments();
-                return;
-            }
-            momentCollection().orderBy('id', 'desc').onSnapshot(snapshot => {
-                momentsCache = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.data().id ?? doc.id }));
-                momentsLoaded = true;
-                renderMoments();
-            }, error => {
-                console.error('Gagal memuat momen:', error);
-                showToast('Tidak dapat memuat Capture The Moments dari Firebase.');
-            });
         }
 
         function escapeHTML(str) {
@@ -1929,12 +1794,12 @@
                                 <span>Download</span>
                             </button>
 
-                            ${isAdminView ? `<button type="button" onclick="deleteMoment(${item.id})"
+                            <button type="button" onclick="deleteMoment(${item.id})"
                                     title="Hapus Foto" aria-label="Hapus Foto"
                                     class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-cream hover:bg-peach-dark text-peach-dark hover:text-white border border-gold/35 text-xs font-medium transition-colors cursor-pointer">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 <span>Hapus</span>
-                            </button>` : ''}
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -1962,16 +1827,13 @@
         }
 
         let pendingDeleteId = null;
-        async function deleteMoment(momentId) {
-            if (!isAdminView) {
-                showToast('Penghapusan momen hanya tersedia pada halaman admin.');
-                return;
-            }
+        function deleteMoment(momentId) {
             const items = loadMoments();
             if (pendingDeleteId === momentId) {
-                const saved = await removeMomentEntry(momentId);
-                if (!saved) return;
+                const filtered = items.filter((m) => Number(m.id) !== Number(momentId));
+                saveMoments(filtered);
                 pendingDeleteId = null;
+                renderMoments();
                 showToast('Foto momen telah dihapus.');
             } else {
                 pendingDeleteId = momentId;
@@ -2072,7 +1934,7 @@
             document.getElementById('btn-retake-photo').classList.add('hidden');
         }
 
-        document.getElementById('camera-moment-form').addEventListener('submit', async (e) => {
+        document.getElementById('camera-moment-form').addEventListener('submit', (e) => {
             e.preventDefault();
             if (!snappedImageDataUrl) {
                 showToast('Klik "Jepret Foto" terlebih dahulu.');
@@ -2083,16 +1945,17 @@
             const caption = document.getElementById('cam-caption').value.trim();
             if (!sender || !caption) return;
 
-            const moment = {
+            const items = loadMoments();
+            items.unshift({
                 id: Date.now(),
                 sender,
                 caption,
                 image: snappedImageDataUrl,
                 time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
-            };
+            });
 
-            const saved = await saveMomentEntry(moment);
-            if (!saved) return;
+            saveMoments(items);
+            renderMoments();
             document.getElementById('cam-caption').value = '';
             closeCameraModal();
             showToast('Momen berhasil disimpan ke album.');
@@ -2147,7 +2010,7 @@
             e.target.value = '';
         });
 
-        document.getElementById('uploaded-moment-form').addEventListener('submit', async (e) => {
+        document.getElementById('uploaded-moment-form').addEventListener('submit', (e) => {
             e.preventDefault();
             if (!uploadedGalleryDataUrl) return;
 
@@ -2155,16 +2018,17 @@
             const caption = document.getElementById('up-caption').value.trim();
             if (!sender || !caption) return;
 
-            const moment = {
+            const items = loadMoments();
+            items.unshift({
                 id: Date.now(),
                 sender,
                 caption,
                 image: uploadedGalleryDataUrl,
                 time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
-            };
+            });
 
-            const saved = await saveMomentEntry(moment);
-            if (!saved) return;
+            saveMoments(items);
+            renderMoments();
             document.getElementById('up-caption').value = '';
             uploadedGalleryDataUrl = '';
             closeGalleryUploadModal();
@@ -2175,65 +2039,29 @@
         // 7. RSVP KEHADIRAN TAMU (LOCALSTORAGE) + FITUR DELETE TAMU HADIR
         // -----------------------------------------------------------------
         const RSVP_STORAGE_KEY = 'aldin_safitri_rsvp_entries_v1';
+
         const defaultRsvpEntries = [];
 
         function loadRsvpEntries() {
-            return rsvpCache;
-        }
-
-        async function saveRsvpEntry(item) {
-            if (!requireFirebase()) return false;
             try {
-                const id = String(item.id);
-                await rsvpCollection().doc(id).set({
-                    ...item,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
-                return true;
-            } catch (error) {
-                console.error('Gagal menyimpan RSVP:', error);
-                showToast('Gagal menyimpan RSVP ke Firebase.');
-                return false;
+                const raw = localStorage.getItem(RSVP_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : defaultRsvpEntries;
+            } catch (err) {
+                return defaultRsvpEntries;
             }
         }
 
-        async function removeRsvpEntry(rsvpId) {
-            if (!requireFirebase()) return false;
+        function saveRsvpEntries(entries) {
             try {
-                await rsvpCollection().doc(String(rsvpId)).delete();
-                return true;
-            } catch (error) {
-                console.error('Gagal menghapus RSVP:', error);
-                showToast('Gagal menghapus data RSVP dari Firebase.');
-                return false;
+                localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(entries));
+            } catch (err) {
+                showToast('Gagal menyimpan data RSVP.');
             }
-        }
-
-        function subscribeRsvpEntries() {
-            if (!requireFirebase()) {
-                rsvpCache = [];
-                renderRsvpEntries();
-                return;
-            }
-            rsvpCollection().orderBy('createdAt', 'desc').onSnapshot(snapshot => {
-                rsvpCache = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.data().id ?? doc.id }));
-                // Fallback urutan jika dokumen lama belum memiliki createdAt.
-                rsvpCache.sort((a, b) => Number(b.id) - Number(a.id));
-                renderRsvpEntries();
-            }, error => {
-                console.error('Gagal memuat RSVP:', error);
-                showToast('Tidak dapat memuat RSVP dari Firebase.');
-            });
         }
 
         let pendingDeleteAttendingId = null;
 
-        async function deleteAttendingGuest(rsvpId) {
-            if (!isAdminView) {
-                showToast('Penghapusan RSVP hanya tersedia pada halaman admin.');
-                return;
-            }
+        function deleteAttendingGuest(rsvpId) {
             const entries = loadRsvpEntries();
             const target = entries.find((item) => Number(item.id) === Number(rsvpId));
             if (!target || target.status !== 'Hadir') {
@@ -2242,9 +2070,10 @@
             }
 
             if (pendingDeleteAttendingId === rsvpId) {
-                const saved = await removeRsvpEntry(rsvpId);
-                if (!saved) return;
+                const filtered = entries.filter((item) => Number(item.id) !== Number(rsvpId));
+                saveRsvpEntries(filtered);
                 pendingDeleteAttendingId = null;
+                renderRsvpEntries();
                 showToast('Data tamu hadir berhasil dihapus.');
             } else {
                 pendingDeleteAttendingId = rsvpId;
@@ -2298,7 +2127,7 @@
                     ? ` • ${Number(item.guests) || 1} Orang`
                     : '';
 
-                const deleteAttendingBtn = isAdminView && item.status === 'Hadir'
+                const deleteAttendingBtn = item.status === 'Hadir'
                     ? `<button type="button" onclick="deleteAttendingGuest(${item.id})"
                             title="Hapus Tamu Hadir" aria-label="Hapus Tamu Hadir"
                             class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cream hover:bg-peach-dark text-peach-dark hover:text-white border border-sand text-[11px] font-medium transition-colors cursor-pointer">
@@ -2342,7 +2171,7 @@
             }
         });
 
-        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
             e.preventDefault();
 
             const name = document.getElementById('rsvp-name').value.trim();
@@ -2352,17 +2181,18 @@
 
             if (!name || !message) return;
 
-            const entry = {
+            const entries = loadRsvpEntries();
+            entries.unshift({
                 id: Date.now(),
                 name,
                 status,
                 guests,
                 message,
                 time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
-            };
+            });
 
-            const saved = await saveRsvpEntry(entry);
-            if (!saved) return;
+            saveRsvpEntries(entries);
+            renderRsvpEntries();
             document.getElementById('rsvp-message').value = '';
             showToast('Terima kasih! Konfirmasi kehadiran Anda telah tersimpan.');
         });
@@ -2384,11 +2214,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             initGuestName();
             startCountdown();
-            subscribeMoments();
-            subscribeRsvpEntries();
-            if (isAdminView) {
-                document.body.dataset.adminView = 'true';
-            }
+            renderMoments();
+            renderRsvpEntries();
             triggerScrollReveal();
         });
     </script>
